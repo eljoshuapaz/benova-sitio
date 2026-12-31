@@ -1,0 +1,11 @@
+# Pone la clave de Google Maps (variable GOOGLE_MAPS_KEY de Netlify) en la página al publicar.
+[build]
+  publish = "."
+  command = "if [ -n \"$GOOGLE_MAPS_KEY\" ]; then sed -i \"s|__GMAPS_KEY__|$GOOGLE_MAPS_KEY|g\" index.html; fi"
+
+# Lleva a quien entre con www al dominio sin www (la clave de Google está limitada a benovatravel.com.mx).
+[[redirects]]
+  from = "https://www.benovatravel.com.mx/*"
+  to = "https://benovatravel.com.mx/:splat"
+  status = 301
+  force = true

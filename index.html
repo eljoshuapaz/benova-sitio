@@ -24,6 +24,11 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 .bn-wm{position:absolute;right:12px;bottom:12px;width:clamp(70px,16%,118px);height:auto;opacity:.95;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));pointer-events:none;z-index:1}.bn-scroll{scrollbar-width:none}.bn-scroll::-webkit-scrollbar{display:none}
 .bn-ygal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px 20px}.bn-yswipe{display:none}
 @media (max-width: 640px){.bn-ygal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:10px 16px;scrollbar-width:none}.bn-ygal::-webkit-scrollbar{display:none}.bn-ygal img{flex:0 0 88%;scroll-snap-align:center}.bn-yswipe{display:block}}
+.bn-row2{}
+@media (max-width: 900px){.bn-cats{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width: 640px){.bn-cats{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bn-cats::-webkit-scrollbar{display:none}.bn-cats > button{flex:0 0 42%;scroll-snap-align:start}#explora > div{margin-top:-20px !important;padding:16px !important}}
+@media (max-width: 900px){.bn-row{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bn-row2{grid-template-columns:1fr !important}}
+@media (max-width: 640px){.bn-row{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bn-row::-webkit-scrollbar{display:none}.bn-row > article{flex:0 0 78%;scroll-snap-align:start}.bn-row > button{flex:0 0 60%;scroll-snap-align:start}}
 @media (max-width: 640px){
 .bn-hdr{padding:8px 14px !important;gap:6px 12px !important}
 .bn-nav{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;gap:20px !important;font-size:14px !important}
@@ -47,14 +52,9 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 
 <header style="position: sticky; top: 0; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #E3ECEE">
 <div class="bn-hdr" style="max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<a href="#inicio" aria-label="Benova Travel Group, inicio" style="display: flex"><img src="img/53092edcb009.png" alt="Benova Travel Group" style="height: 34px; width: auto"></a>
-<nav class="bn-nav bn-scroll" aria-label="Principal" style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
-<a href="#tours" style="text-decoration: none">Tours</a>
-<a href="#renta" style="text-decoration: none">Renta de autos</a>
-<a href="#yates" style="text-decoration: none">Yates</a>
-<a href="#tour-traslados" style="text-decoration: none">Transportaciones</a>
-<a href="#como-reservar" style="text-decoration: none">Cómo reservar</a>
-<a href="#preguntas" style="text-decoration: none">Preguntas</a>
+<a href="#inicio" onClick="{{ go.inicio }}" aria-label="Benova Travel Group, inicio" style="display: flex"><img src="img/53092edcb009.png" alt="Benova Travel Group" style="height: 34px; width: auto"></a>
+<nav class="bn-nav bn-scroll" aria-label="Principal" style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6"><button type="button" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="min-height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: {{ n.bg }}; color: {{ n.fg }}; font: 600 15px Figtree, sans-serif; cursor: pointer; white-space: nowrap">{{ n.label }}</button></sc-for>
 </nav>
 <div style="display: flex; gap: 8px; align-items: center">
 <button type="button" aria-label="Cambiar idioma" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFDDE1; background: transparent; border-radius: 999px; font: 600 13px Figtree, sans-serif; color: #0E3A4F">ES | EN</button>
@@ -63,71 +63,99 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 </div>
 </header>
 
-<section id="inicio" style="position: relative; overflow: hidden; background: #0E3A4F">
+<sc-if value="{{ v.inicio }}" hint-placeholder-val="{{ true }}"><section id="inicio" style="position: relative; overflow: hidden; background: #0E3A4F">
 <img src="img/9a42aacb1064.jpg" alt="Playa de arena blanca y agua cristalina del Caribe mexicano" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; display: block">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,30,40,0.55) 0%, rgba(8,30,40,0.30) 38%, rgba(8,30,40,0) 68%)"></div>
-<div class="bn-hero" style="position: relative; max-width: 1180px; margin: 0 auto; padding: 96px 20px 64px; min-height: 600px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="bn-hero" style="position: relative; max-width: 1180px; margin: 0 auto; padding: 88px 20px 64px; min-height: 480px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 1 1 380px; max-width: 720px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #FFFFFF">Playa del Carmen · Tulum · Cancún · Cozumel</div>
 <h1 class="serif" style="margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; color: #FFFFFF">Vive el Caribe como en casa.</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF; max-width: 520px">Tours, traslados desde el aeropuerto, renta de yates, renta de autos y saltos en paracaídas, con el mismo trato para todos. Tú solo disfruta, nosotros nos encargamos del resto.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF; max-width: 520px">Tours, parques, yates, renta de autos y transportaciones en la Riviera Maya, con atención personal del equipo de Benova Travel. Tú solo disfruta, nosotros nos encargamos del resto.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a href="#tours" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 26px; border-radius: 999px; background: #FFFFFF; color: #0E3A4F; text-decoration: none; font-weight: 600; font-size: 16px">Ver tours</a>
+<a href="#tours" onClick="{{ go.tours }}" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 26px; border-radius: 999px; background: #FFFFFF; color: #0E3A4F; text-decoration: none; font-weight: 600; font-size: 16px">Ver tours</a>
 <a href="https://wa.me/529844083794?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Benova%20Travel" target="_blank" rel="noopener" style="min-height: 52px; display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; vertical-align: -3px; margin-right: 8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>Preguntar por WhatsApp</a>
 </div>
 <ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: #FFFFFF">
-<li style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE0E6" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Te responde una persona real</li>
-<li style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE0E6" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Reservas fáciles por WhatsApp</li>
-<li style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE0E6" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Agencia local en Playa del Carmen</li>
+<li style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE0E6" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Siempre te contesta una persona del equipo de Benova Travel</li>
+<li style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE0E6" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Precio todo incluido, sin pagos extra</li>
+<li style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE0E6" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Te atendemos todos los días de la semana</li>
 </ul>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; justify-content: flex-end">
-<a href="#tour-cozumel" style="width: 100%; max-width: 380px; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: #0B2733; box-shadow: 0 10px 30px rgba(11,39,51,0.18)">
-<span style="display: flex; flex-direction: column; gap: 2px"><span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #0E7F89; padding: 4px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.08em">El más vendido</span><span style="font-weight: 600; font-size: 16px">Catamarán a Cozumel</span></span>
-<span style="text-align: right; font-size: 13px; color: #3F555E">desde<br><strong style="font-size: 18px; color: #0E3A4F">$1,250 MXN</strong></span>
-</a>
-</div>
-</div>
-</section>
 
-<section id="servicios" style="padding: 56px 20px">
+</div>
+</section></sc-if>
+<sc-if value="{{ v.inicio }}" hint-placeholder-val="{{ true }}"><section id="quienes" style="padding: 48px 20px 8px">
+<div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px 48px; align-items: start" class="bn-row2">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0E7F89">Quiénes somos</div>
+<h2 class="serif" style="margin: 0; font-size: clamp(28px, 4vw, 40px); color: #0E3A4F">Queremos que te sientas como en casa.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6; color: #3F555E">
+<p style="margin: 0">Benova es un proyecto de una pareja mexicana que vive en Playa del Carmen. Lo creamos para que quien nos visita disfrute el Caribe sin preocuparse por nada: con precios claros, gente de confianza y alguien que le responde cuando lo necesita.</p>
+<p style="margin: 0">En el equipo de Benova Travel siempre hay una persona detrás que te contesta. Escríbenos con confianza lo que necesites, desde tu tour hasta dónde cenar esa noche, y nos encargamos de que te sientas seguro y bien atendido de principio a fin.</p>
+</div>
+</div>
+</section></sc-if>
+
+<sc-if value="{{ v.inicio }}" hint-placeholder-val="{{ true }}"><section id="mas-pedido" style="padding: 48px 20px 8px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0E7F89">Lo más pedido</div>
+<h2 class="serif" style="margin: 0; font-size: clamp(28px, 4vw, 40px); color: #0E3A4F">Lo que más reservan nuestros viajeros</h2>
+</div>
+<div class="bn-row" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ topPicks }}" as="tp" hint-placeholder-count="4"><article style="display: flex; flex-direction: column; border: 1px solid #E3ECEE; border-radius: 20px; overflow: hidden; background: #FFFFFF">
+<button type="button" onClick="{{ tp.open }}" aria-label="{{ tp.name }}" style="position: relative; display: block; padding: 0; border: 0; background: #0B2733; cursor: pointer"><img src="{{ tp.img }}" alt="{{ tp.alt }}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><sc-if value="{{ tp.badge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 10px; left: 10px; background: #0E7F89; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">{{ tp.badge }}</span></sc-if></button>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<div style="font-size: 13px; color: #0E7F89; font-weight: 600">{{ tp.meta }}</div>
+<h3 style="margin: 0; font-size: 17px; line-height: 1.3; color: #0B2733">{{ tp.name }}</h3>
+<div style="font-size: 14px; color: #3F555E">{{ tp.price }}</div>
+<button type="button" onClick="{{ tp.open }}" style="margin-top: auto; align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #0E7F89; background: #FFFFFF; color: #0E7F89; font: 600 14px Figtree, sans-serif; cursor: pointer">{{ tp.cta }}</button>
+</div>
+</article></sc-for>
+</div>
+</div>
+</section></sc-if>
+
+
+<sc-if value="{{ v.none }}" hint-placeholder-val="{{ true }}"><section id="servicios" style="padding: 56px 20px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">Todo lo que hacemos</h2>
 <p style="margin: 0; color: #3F555E; font-size: 16px">Elige tu experiencia en el Caribe mexicano.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
-<a href="#tours" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="position: relative"><img src="img/b957315e87c1.jpg" alt="Lancha en el agua turquesa de Cozumel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Tours</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Cozumel, Isla Mujeres, Chichén Itzá y más.</span></span></a>
-<a href="#yates" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><img src="img/38894955c9eb.jpg" alt="Yate navegando en el mar turquesa" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Renta de yates</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Más de 45 yates privados con capitán, desde 8 hasta 50 personas.</span></span></a>
-<a href="#renta" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="position: relative"><img src="img/e7dfd96ef110.jpg" alt="Buggy turquesa de renta en Cozumel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Renta de autos</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Buggy, Jimny o compacto en Cozumel, solo o con tu ferry.</span></span></a>
-<a href="#tour-paracaidas" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="position: relative"><img src="img/a11cde4a041d.jpg" alt="Paracaidista con paracaídas amarillo en el cielo azul" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Saltos en paracaídas</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Caída libre sobre Playa del Carmen.</span></span></a>
-<a href="#tour-traslados" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, #0E7C86 0%, #2BB3B1 55%, #BDEBEA 100%); display: flex; align-items: center; justify-content: center"><img src="img/53092edcb009.png" alt="" style="height: 40px; width: auto; opacity: 0.95; background: rgba(255,255,255,0.9); padding: 10px 16px; border-radius: 14px"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Traslados</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Del aeropuerto a Cancún, Puerto Morelos, Playa del Carmen, Tulum o a donde lo necesites.</span></span></a>
+<a href="#tours" onClick="{{ go.tours }}" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="position: relative"><img src="img/b957315e87c1.jpg" alt="Lancha en el agua turquesa de Cozumel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Tours</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Cozumel, Isla Mujeres, Chichén Itzá y más.</span></span></a>
+<a href="#yates" onClick="{{ go.yates }}" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><img src="img/38894955c9eb.jpg" alt="Yate navegando en el mar turquesa" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Renta de yates</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Más de 45 yates privados con capitán, desde 8 hasta 50 personas.</span></span></a>
+<a href="#renta" onClick="{{ go.renta }}" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="position: relative"><img src="img/e7dfd96ef110.jpg" alt="Buggy turquesa de renta en Cozumel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Renta de autos</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Buggy, Jimny o compacto en Cozumel, solo o con tu ferry.</span></span></a>
+<a href="#tour-paracaidas" onClick="{{ go.tpara }}" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="position: relative"><img src="img/a11cde4a041d.jpg" alt="Paracaidista con paracaídas amarillo en el cielo azul" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Saltos en paracaídas</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Caída libre sobre Playa del Carmen.</span></span></a>
+<a href="#tour-traslados" onClick="{{ go.ttras }}" style="text-decoration: none; color: #0B2733; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3ECEE"><div style="width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, #0E7C86 0%, #2BB3B1 55%, #BDEBEA 100%); display: flex; align-items: center; justify-content: center"><img src="img/53092edcb009.png" alt="" style="height: 40px; width: auto; opacity: 0.95; background: rgba(255,255,255,0.9); padding: 10px 16px; border-radius: 14px"></div><span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Traslados</strong><span style="font-size: 14px; color: #3F555E; line-height: 1.5">Del aeropuerto a Cancún, Puerto Morelos, Playa del Carmen, Tulum o a donde lo necesites.</span></span></a>
 </div>
 </div>
-</section>
+</section></sc-if>
 
-<section aria-label="El Caribe mexicano desde el aire" style="position: relative; overflow: hidden; background: #0E3A4F">
+<sc-if value="{{ v.toursAll }}" hint-placeholder-val="{{ true }}"><section aria-label="El Caribe mexicano desde el aire" style="position: relative; overflow: hidden; background: #0E3A4F">
 <img src="img/b077d841d4a0.jpg" alt="Playa de arena blanca y mar turquesa en Cancún, vista desde el aire" style="display: block; width: 100%; height: clamp(380px, 52vw, 720px); object-fit: cover; object-position: 35% 45%"><img src="img/01d65a312222.png" alt="" class="bn-wm">
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(0deg, rgba(8,30,40,0.50), rgba(8,30,40,0))"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 40px">
 <div style="max-width: 1180px; margin: 0 auto"><h2 class="serif" style="margin: 0; color: #FFFFFF; font-size: clamp(28px, 4vw, 46px); line-height: 1.1; max-width: 640px">Así se ve el Caribe que te vamos a enseñar.</h2></div>
 </div>
-</section>
+</section></sc-if>
 
-<section id="tours" style="background: #FFFFFF; padding: 56px 20px">
+<sc-if value="{{ v.toursAny }}" hint-placeholder-val="{{ true }}"><section id="tours" style="background: #FFFFFF; padding: 56px 20px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">¿Qué quieres hacer?</h2>
-<p style="margin: 0; color: #3F555E; font-size: 16px">Nuestras experiencias favoritas, con todo lo que incluyen a la vista.</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">{{ toursTitle }}</h2>
+<p style="margin: 0; color: #3F555E; font-size: 16px">{{ toursSub }}</p>
 </div>
 
 </div>
-<div role="group" aria-label="Filtrar tours" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px">
+<sc-if value="{{ v.tourChips }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Filtrar tours" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px">
 <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5">
 <button type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.on }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ chip.border }}; background: {{ chip.bg }}; color: {{ chip.fg }}; font: 600 14px Figtree, sans-serif; cursor: pointer">{{ chip.label }}</button>
 </sc-for>
-</div>
+</div></sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
 <sc-for list="{{ visibleTours }}" as="t" hint-placeholder-count="4">
 <article id="{{ t.anchor }}" style="display: flex; flex-direction: column; border: 1px solid #E3ECEE; border-radius: 22px; overflow: hidden; background: #FFFFFF">
@@ -166,9 +194,9 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 </sc-for>
 </div>
 </div>
-</section>
+</section></sc-if>
 
-<section id="salidas" style="padding: 56px 20px 0">
+<sc-if value="{{ v.toursAll }}" hint-placeholder-val="{{ true }}"><section id="salidas" style="padding: 56px 20px 0">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">Tours desde tu zona</h2>
@@ -183,17 +211,17 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 </ul>
 <p style="margin: 0; font-size: 14px; color: #4A5E66">Al reservar te confirmamos el punto de encuentro o la hora en que pasamos por ti.</p>
 </div>
-</section>
+</section></sc-if>
 
-<section style="padding: 56px 20px">
+<sc-if value="{{ v.contacto }}" hint-placeholder-val="{{ true }}"><section id="nosotros" style="padding: 56px 20px">
 <div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><div style="width: 48px; height: 48px; border-radius: 14px; background: #DDF4F5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E3A4F" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg></div><h3 style="margin: 0; font-size: 19px">El mismo trato para todos</h3><p style="margin: 0; color: #3F555E; line-height: 1.55">Turismo local, nacional o extranjero: te tratamos igual y cuidamos cada detalle para que vivas una experiencia que vas a recordar.</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div style="width: 48px; height: 48px; border-radius: 14px; background: #DDF4F5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></div><h3 style="margin: 0; font-size: 19px">Te contestamos por WhatsApp</h3><p style="margin: 0; color: #3F555E; line-height: 1.55">Pregúntanos lo que quieras antes de pagar: horarios, punto de encuentro o qué llevar.</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div style="width: 48px; height: 48px; border-radius: 14px; background: #DDF4F5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E3A4F" stroke-width="1.8" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"></path></svg></div><h3 style="margin: 0; font-size: 19px">Como en casa</h3><p style="margin: 0; color: #3F555E; line-height: 1.55">Somos de aquí. Queremos que te vayas feliz y te sientas como en casa en la Riviera Maya.</p></div>
 </div>
-</section>
+</section></sc-if>
 
-<section id="renta" style="padding: 0 20px 56px">
+<sc-if value="{{ v.renta }}" hint-placeholder-val="{{ true }}"><section id="renta" style="padding: 0 20px 56px">
 <div style="max-width: 1180px; margin: 0 auto; background: #0E3A4F; color: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap">
 <div style="position: relative; flex: 1 1 340px; min-width: 0"><img src="img/e7dfd96ef110.jpg" alt="Buggy turquesa de renta en Cozumel" style="width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><img src="img/01d65a312222.png" alt="" class="bn-wm"></div>
 <div style="flex: 1 1 340px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 14px; justify-content: center">
@@ -203,9 +231,9 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><span style="font-size: 14px; color: #D6E6EA">desde <strong style="font-size: 22px; color: #FFFFFF">$1,500 MXN</strong> por día</span><a href="https://wa.me/529844083794?text=Hola%2C%20quiero%20apartar%20un%20veh%C3%ADculo%20en%20Cozumel" target="_blank" rel="noopener" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 999px; background: #FFFFFF; color: #0E3A4F; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; vertical-align: -3px; margin-right: 8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>Apartar un vehículo</a></div>
 </div>
 </div>
-</section>
+</section></sc-if>
 
-<section id="yates" style="padding: 0 20px 56px">
+<sc-if value="{{ v.yates }}" hint-placeholder-val="{{ true }}"><section id="yates" style="padding: 0 20px 56px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0E7F89">Renta de yates</div>
@@ -237,36 +265,63 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 </article></sc-for>
 </div>
 </div>
-</section>
+</section></sc-if>
 
-<sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><section id="recomendaciones" style="padding: 0 20px 56px">
+<sc-if value="{{ v.recsAny }}" hint-placeholder-val="{{ true }}"><section id="recomendaciones" style="padding: 48px 20px 56px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0E7F89">{{ recHead.kicker }}</div>
+<h2 class="serif" style="margin: 0; font-size: clamp(28px, 4vw, 40px); color: #0E3A4F">{{ recHead.title }}</h2>
+<p style="margin: 0; color: #3F555E; font-size: 16px">{{ recHead.sub }}</p>
+</div>
+<sc-if value="{{ v.recs }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Tipo de lugar" class="bn-scroll" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px">
+<sc-for list="{{ recCats }}" as="chip" hint-placeholder-count="3"><button type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.on }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid {{ chip.border }}; background: {{ chip.bg }}; color: {{ chip.fg }}; font: 700 15px Figtree, sans-serif; cursor: pointer">{{ chip.label }}</button></sc-for>
+</div></sc-if>
+<sc-if value="{{ v.recs }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Filtrar por zona" class="bn-scroll" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px">
+<sc-for list="{{ recChips }}" as="chip" hint-placeholder-count="5"><button type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.on }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ chip.border }}; background: {{ chip.bg }}; color: {{ chip.fg }}; font: 600 14px Figtree, sans-serif; cursor: pointer">{{ chip.label }}</button></sc-for>
+</div></sc-if>
+<sc-for list="{{ recGroups }}" as="g" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ g.hasCity }}" hint-placeholder-val="{{ true }}"><h3 class="serif" style="margin: 12px 0 0; font-size: 24px; color: #0E3A4F">{{ g.city }}</h3></sc-if>
+<div class="bn-row" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{ g.items }}" as="r" hint-placeholder-count="3"><article style="display: flex; flex-direction: column; border: 1px solid #E3ECEE; border-radius: 20px; overflow: hidden; background: #FFFFFF">
+<div style="position: relative"><img src="{{ r.img }}" alt="{{ r.imgNote }}" loading="lazy" style="width: 100%; aspect-ratio: {{ r.imgRatio }}; object-fit: cover; display: block"><sc-if value="{{ r.showNote }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 10px; bottom: 10px; background: rgba(11,39,51,0.72); color: #FFFFFF; font-size: 11px; padding: 4px 8px; border-radius: 999px">{{ r.imgNote }}</span></sc-if><sc-if value="{{ r.gp }}" hint-placeholder-val="{{ false }}"><a href="{{ r.gpUri }}" target="_blank" rel="noopener" style="position: absolute; left: 10px; bottom: 10px; background: rgba(11,39,51,0.72); color: #FFFFFF; font-size: 11px; padding: 4px 8px; border-radius: 999px; text-decoration: none">Foto: {{ r.gpAuthor }} · Google Maps</a></sc-if></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="font-size: 12px; font-weight: 700; color: #0E3A4F; background: #DDF4F5; padding: 4px 10px; border-radius: 999px">{{ r.zone }}</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A5E66">{{ r.type }}</span>
+</div>
+<h3 style="margin: 0; font-size: 19px; color: #0B2733">{{ r.name }}</h3>
+<sc-if value="{{ r.hasRating }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: #0B2733"><strong style="color: #B8660B">★ {{ r.rating }}</strong> en Google · {{ r.reviews }} opiniones</div></sc-if>
+<sc-if value="{{ r.isEvent }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; font-weight: 700; color: #B8660B">{{ r.reviews }}</div></sc-if>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3F555E">{{ r.why }}</p>
+<a href="{{ r.wa }}" target="_blank" rel="noopener" style="margin-top: auto; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; background: #0E3A4F; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; vertical-align: -3px; margin-right: 8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>{{ r.waLabel }}</a>
+<a href="{{ r.map }}" target="_blank" rel="noopener" style="align-self: flex-start; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 999px; border: 1px solid #0E3A4F; color: #0E3A4F; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Ver fotos y ubicación en Google Maps</a>
+</div>
+</article></sc-for>
+<sc-if value="{{ g.hasMore }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ g.more }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 260px; padding: 24px; border-radius: 20px; border: 2px dashed #0E7F89; background: #F2FAFB; color: #0E3A4F; font: 700 18px Figtree, sans-serif; cursor: pointer; text-align: center"><span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 999px; background: #0E7F89; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px">→</span>{{ g.moreLabel }}</button></sc-if>
+</div>
+</div></sc-for>
+<sc-if value="{{ v.notEventos }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 12px; color: #4A5E66">Calificaciones de Google Maps al 28 de diciembre de 2026; pueden cambiar.</p></sc-if>
+</div>
+</section></sc-if>
+
+<sc-if value="{{ v.hospedaje }}" hint-placeholder-val="{{ false }}"><section id="hospedaje" style="padding: 56px 20px 72px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">Nuestras recomendaciones</h2>
-<p style="margin: 0; color: #3F555E; font-size: 16px">Los lugares que nosotros mismos visitamos: dónde dormir, dónde comer rico a buen precio y qué conocer.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0E7F89">Hospedaje</div>
+<h2 class="serif" style="margin: 0; font-size: clamp(28px, 4vw, 40px); color: #0E3A4F">Departamentos en Playa del Carmen</h2>
+<p style="margin: 0; color: #3F555E; font-size: 16px">Departamentos seleccionados por el equipo de Benova Travel, con precio por noche y reservación directa con nosotros.</p>
 </div>
-<div role="group" aria-label="Filtrar recomendaciones" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px">
-<sc-for list="{{ recChips }}" as="chip" hint-placeholder-count="5">
-<button type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.on }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ chip.border }}; background: {{ chip.bg }}; color: {{ chip.fg }}; font: 600 14px Figtree, sans-serif; cursor: pointer">{{ chip.label }}</button>
-</sc-for>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
-<sc-for list="{{ visibleRecs }}" as="r" hint-placeholder-count="4">
-<article style="display: flex; flex-direction: column; border: 1px solid #E3ECEE; border-radius: 22px; overflow: hidden; background: #FFFFFF">
-<div style="width: 100%; aspect-ratio: 4 / 3; background: #DDF4F5; display: flex; align-items: center; justify-content: center; color: #0E3A4F; font-size: 14px; font-weight: 600">{{ r.photoLabel }}</div>
-<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #0E3A4F; background: #DDF4F5; padding: 4px 10px; border-radius: 999px">{{ r.type }}</span>
-<h3 style="margin: 0; font-size: 18px; color: #0B2733">{{ r.name }}</h3>
-<p style="margin: 0; font-size: 14px; color: #3F555E; line-height: 1.5">{{ r.why }}</p>
-<div style="font-size: 13px; color: #4A5E66">{{ r.where }}</div>
-</div>
-</article>
-</sc-for>
+<div style="border-radius: 24px; padding: 48px 28px; background: linear-gradient(135deg, #0E3A4F, #0E7F89); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F2D9A0">Muy pronto</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 4vw, 36px)">Estamos preparando nuestros departamentos</h3>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: #DDF4F5">Muy pronto verás aquí cada departamento con sus fotos, la zona y el precio por noche. Si ya buscas dónde quedarte, escríbenos y te ayudamos.</p>
+<a href="https://wa.me/529844083794?text=Hola%2C%20me%20interesa%20un%20hospedaje%20en%20Playa%20del%20Carmen" target="_blank" rel="noopener" style="margin-top: 8px; min-height: 48px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 999px; background: #FFFFFF; color: #0E3A4F; text-decoration: none; font-weight: 700; font-size: 15px">Pregunta por WhatsApp</a>
 </div>
 </div>
 </section></sc-if>
 
-<section id="como-reservar" style="background: #DDF4F5; padding: 56px 20px">
+<sc-if value="{{ v.como }}" hint-placeholder-val="{{ true }}"><section id="como-reservar" style="background: #DDF4F5; padding: 56px 20px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">Reservar es así de fácil</h2>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
@@ -275,9 +330,9 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 <li style="background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span class="serif" style="font-size: 34px; color: #1CB5C1">3</span><strong style="font-size: 17px">Recibe tu confirmación y disfruta</strong><span style="color: #3F555E; line-height: 1.5">Te mandamos los detalles de tu reserva. Tú solo llega y disfruta.</span></li>
 </ol>
 </div>
-</section>
+</section></sc-if>
 
-<section style="padding: 56px 20px">
+<sc-if value="{{ v.inicio }}" hint-placeholder-val="{{ true }}"><section id="opiniones" style="padding: 56px 20px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
 <h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">Lo que cuentan nuestros viajeros</h2>
@@ -289,9 +344,9 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 <figure style="margin: 0; border: 1px solid #E3ECEE; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF"><blockquote style="margin: 0; color: #0B2733; line-height: 1.55">Muchas gracias por su atención!! Muy amables, la pasé increíble</blockquote><figcaption style="font-size: 14px; font-weight: 600; color: #0E3A4F">Valeria Kuri · abril 2026</figcaption></figure>
 </div>
 </div>
-</section>
+</section></sc-if>
 
-<section id="preguntas" style="background: #FFFFFF; padding: 56px 20px">
+<sc-if value="{{ v.faqAny }}" hint-placeholder-val="{{ true }}"><section id="preguntas" style="background: #FFFFFF; padding: 56px 20px">
 <div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 <h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0E3A4F">Preguntas frecuentes</h2>
 <div style="display: flex; flex-direction: column">
@@ -303,25 +358,25 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 </sc-for>
 </div>
 </div>
-</section>
+</section></sc-if>
 
-<section id="contacto" style="padding: 56px 20px">
+<sc-if value="{{ v.contactAny }}" hint-placeholder-val="{{ true }}"><section id="contacto" style="padding: 56px 20px">
 <div style="max-width: 1180px; margin: 0 auto; background: #1CB5C1; border-radius: 28px; padding: 40px 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
 <h2 class="serif" style="margin: 0; font-size: clamp(30px, 4vw, 42px); color: #0B2733">¿Listo para tu día en el Caribe?</h2>
 <p style="margin: 0; font-size: 17px; color: #0B2733; line-height: 1.5">Escríbenos y te compartimos nuestros precios especiales de temporada.</p>
 <p style="margin: 0; font-size: 16px; color: #0B2733; line-height: 1.6">Llámanos al <a href="tel:+529844083794" style="color: #0B2733; font-weight: 600">984 408 3794</a> o escríbenos a <a href="mailto:benovatravel@gmail.com" style="color: #0B2733; font-weight: 600">benovatravel@gmail.com</a></p>
-<p style="margin: 0; font-size: 15px; color: #3F555E">Horario de atención: 8:00 a 21:00</p>
+<p style="margin: 0; font-size: 15px; color: #3F555E">Te atendemos todos los días de la semana</p>
 </div>
 <a href="https://wa.me/529844083794?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Benova%20Travel" target="_blank" rel="noopener" style="min-height: 56px; display: inline-flex; align-items: center; gap: 10px; padding: 0 28px; border-radius: 999px; background: #0E3A4F; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>Escribir por WhatsApp</a>
 </div>
-</section>
+</section></sc-if>
 
 <footer style="background: #0E3A4F; color: #D6E6EA; padding: 44px 20px 170px">
 <div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; font-size: 15px; line-height: 1.7">
 <div style="display: flex; flex-direction: column; gap: 12px"><img src="img/01d65a312222.png" alt="Benova Travel Group" style="height: 40px; width: auto; align-self: flex-start"><span>Playa del Carmen, Quintana Roo</span></div>
-<div style="display: flex; flex-direction: column"><strong style="color: #FFFFFF">Contacto</strong><a href="https://wa.me/529844083794" target="_blank" rel="noopener" style="color: #D6E6EA"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; vertical-align: -3px; margin-right: 8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>WhatsApp: 984 408 3794</a><a href="tel:+529844083794" style="color: #D6E6EA">Teléfono: 984 408 3794</a><a href="mailto:benovatravel@gmail.com" style="color: #D6E6EA">Correo: benovatravel@gmail.com</a><span>Horario de atención: 8:00 a 21:00</span></div>
-<div style="display: flex; flex-direction: column"><strong style="color: #FFFFFF">Benova</strong><a href="#tours" style="color: #D6E6EA">Tours</a><a href="#renta" style="color: #D6E6EA">Renta de autos</a><a href="#yates" style="color: #D6E6EA">Yates</a><a href="#terminos" style="color: #D6E6EA">Términos y condiciones</a><a href="#preguntas" style="color: #D6E6EA">Preguntas frecuentes</a></div>
+<div style="display: flex; flex-direction: column"><strong style="color: #FFFFFF">Contacto</strong><a href="https://wa.me/529844083794" target="_blank" rel="noopener" style="color: #D6E6EA"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; vertical-align: -3px; margin-right: 8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>WhatsApp: 984 408 3794</a><a href="tel:+529844083794" style="color: #D6E6EA">Teléfono: 984 408 3794</a><a href="mailto:benovatravel@gmail.com" style="color: #D6E6EA">Correo: benovatravel@gmail.com</a><span>Te atendemos todos los días de la semana</span></div>
+<div style="display: flex; flex-direction: column"><strong style="color: #FFFFFF">Benova</strong><a href="#tours" onClick="{{ go.tours }}" style="color: #D6E6EA">Tours</a><a href="#renta" onClick="{{ go.renta }}" style="color: #D6E6EA">Renta de autos</a><a href="#yates" onClick="{{ go.yates }}" style="color: #D6E6EA">Yates</a><a href="#terminos" style="color: #D6E6EA">Términos y condiciones</a><a href="#preguntas" onClick="{{ go.faq }}" style="color: #D6E6EA">Preguntas frecuentes</a></div>
 </div>
 <div id="terminos" style="max-width: 1180px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid rgba(214,230,234,0.25); display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.65">
 <strong style="color: #FFFFFF; font-size: 16px">Términos y condiciones</strong>
@@ -611,7 +666,7 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 "Playa del Carmen ↔ Cozumel · Día completo": "Playa del Carmen ↔ Cozumel · Full day",
 "Playa, parque acuático, tirolesas, senderos y snorkel, según el boleto que elijas.": "Beach, water park, zip lines, trails and snorkeling, depending on the ticket you choose.",
 "Precio y paquetes: pregunta por WhatsApp": "Price and packages: ask us on WhatsApp",
-"Pregunta por WhatsApp": "Ask us on WhatsApp",
+"Pregunta por WhatsApp": "Ask on WhatsApp",
 "Preguntar": "Ask",
 "Preguntar por WhatsApp": "Ask on WhatsApp",
 "Preguntas": "FAQ",
@@ -687,7 +742,7 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 "Todos": "All",
 "Tours desde tu zona": "Tours from your area",
 "Tours, traslados desde el aeropuerto, renta de yates, renta de autos y saltos en paracaídas, con el mismo trato para todos. Tú solo disfruta, nosotros nos encargamos del resto.": "Tours, airport transfers, yacht rentals, car rentals and skydiving, with the same care for everyone. You just enjoy, we take care of the rest.",
-"Transportaciones": "Transfers",
+"Transportaciones": "Transportation",
 "Transporte": "Transportation",
 "Transporte desde Playa del Carmen, Cancún, Tulum o Costa Mujeres": "Transportation from Playa del Carmen, Cancún, Tulum or Costa Mujeres",
 "Transporte redondo desde tu hotel": "Round-trip transportation from your hotel",
@@ -827,14 +882,214 @@ a{color:#0E3A4F}a:hover{color:#1CB5C1}
 "Ver fotos": "See photos",
 "Desliza para ver todas las fotos": "Swipe to see all the photos",
 "Precio y paquetes: pregunta por WhatsApp. Te decimos qué yates están libres en tu fecha.": "Price and packages: ask us on WhatsApp. We will tell you which yachts are free on your date.",
-"Pedir precio por WhatsApp": "Ask for a price on WhatsApp"
+"Pedir precio por WhatsApp": "Ask for a price on WhatsApp",
+"Lo más pedido": "Most booked",
+"Lo que más reservan nuestros viajeros": "What our travelers book the most",
+"Ver fotos y precios": "See photos and prices",
+"Yates privados": "Private yachts",
+"Cancún · Más de 45 yates": "Cancún · Over 45 yachts",
+"Precio según yate y fecha": "Price depends on the yacht and date",
+"Ver yates": "See yachts",
+"Quiénes somos": "About us",
+"Queremos que te sientas como en casa.": "We want you to feel at home.",
+"Benova es un proyecto de una pareja mexicana que vive en Playa del Carmen. Lo creamos para que quien nos visita disfrute el Caribe sin preocuparse por nada: con precios claros, gente de confianza y alguien que le responde cuando lo necesita.": "Benova is a project by a Mexican couple who live in Playa del Carmen. We created it so our guests can enjoy the Caribbean without worrying about a thing: clear prices, people you can trust and someone who answers when you need it.",
+"Escríbenos con confianza lo que necesites, desde tu tour hasta dónde cenar esa noche. Nos encargamos de que te sientas seguro y bien atendido de principio a fin.": "Write to us about anything you need, from your tour to where to have dinner that night. We make sure you feel safe and well looked after from start to finish.",
+"Inicio": "Home",
+"Recomendaciones": "Recommendations",
+"Dónde comer rico en la Riviera Maya": "Where to eat well in the Riviera Maya",
+"Restaurantes de renombre con 4.6 estrellas o más en Google. Dinos cuál te gusta y te ayudamos con tu reservación.": "Well-known restaurants rated 4.6 stars or more on Google. Tell us which one you like and we will help you with your reservation.",
+"Todas las zonas": "All areas",
+"Reservar con Benova": "Book with Benova",
+"Ver todas las recomendaciones": "See all recommendations",
+"Calificaciones de Google Maps al 28 de diciembre de 2026; pueden cambiar.": "Google Maps ratings as of December 28, 2026; they may change.",
+"Mariscos y bar de crudos": "Seafood and raw bar",
+"Mexicana y desayunos": "Mexican and breakfast",
+"Cocina de playa": "Beach cuisine",
+"Mariscos": "Seafood",
+"Mariscos del sur de México": "Southern Mexican seafood",
+"Mexicana": "Mexican",
+"Mexicana y mariscos": "Mexican and seafood",
+"Mexicana de autor": "Signature Mexican",
+"Cocina maya": "Mayan cuisine",
+"Argentina, cortes y mariscos": "Argentine steaks and seafood",
+"Mariscos frente al mar": "Beachfront seafood",
+"En plena Quinta Avenida, en un jardín tipo selva. Pescado al estilo Tulum, ostiones y pulpo zarandeado.": "Right on Fifth Avenue, in a jungle-style garden. Tulum-style fish, oysters and grilled octopus.",
+"Un clásico de Playa entre árboles y agua. Huevos motuleños, chilaquiles y opciones veganas.": "A Playa classic among trees and water. Huevos motuleños, chilaquiles and vegan options.",
+"Para comer con los pies en la arena, con música en vivo y cocteles.": "Eat with your feet in the sand, with live music and cocktails.",
+"Mariscos en el centro de Tulum con patio y terraza. Su aguachile y los tacos de pulpo son los favoritos.": "Seafood in downtown Tulum with a patio and terrace. The aguachile and octopus tacos are the favorites.",
+"Lugar tranquilo y con buen precio. Empanadas de jaiba y pescado del día.": "A quiet place with good prices. Crab empanadas and fish of the day.",
+"Comida mexicana bien sazonada en un jardín con terraza, con menú para niños.": "Well-seasoned Mexican food in a garden with a terrace, with a kids menu.",
+"Una hacienda con jardín y música en vivo. Sopa de lima, fajitas y margaritas.": "A hacienda with a garden and live music. Lime soup, fajitas and margaritas.",
+"Frente al malecón y a unos pasos del muelle del ferry, con vista al atardecer.": "On the waterfront, steps from the ferry pier, with sunset views.",
+"Cocina maya tradicional con técnicas antiguas. Panuchos y platillos de la península.": "Traditional Mayan cooking with ancient techniques. Panuchos and dishes from the peninsula.",
+"Junto a la laguna en la Zona Hotelera. Camarones al coco, pulpo y langosta.": "By the lagoon in the Hotel Zone. Coconut shrimp, octopus and lobster.",
+"Cortes y mariscos frente a la laguna Nichupté, con vista al atardecer.": "Steaks and seafood facing the Nichupté lagoon, with sunset views.",
+"Casi 50 años sirviendo mariscos frescos en la playa de Punta Cancún.": "Almost 50 years serving fresh seafood on the beach at Punta Cancún.",
+"¿El precio incluye todo?": "Does the price include everything?",
+"Sí. El precio que ves ya incluye la actividad, los impuestos y el transporte cuando el tour lo trae, para que no pagues nada allá. Lo que no incluye, como las propinas, lo ves en cada tour.": "Yes. The price you see already includes the activity, taxes and transportation when the tour has it, so you pay nothing there. What is not included, like tips, is shown on each tour.",
+"¿Cómo reservo?": "How do I book?",
+"Escríbenos por WhatsApp al 984 408 3794 con la actividad, la fecha y cuántas personas son. Te confirmamos lugar y precio antes de pagar.": "Write to us on WhatsApp at 984 408 3794 with the activity, the date and how many people. We confirm availability and price before you pay.",
+"¿En qué horario atienden?": "What are your hours?",
+"Todos los días de 8 AM a 9 PM, por WhatsApp o por teléfono al 984 408 3794.": "Every day from 8 AM to 9 PM, on WhatsApp or by phone at 984 408 3794.",
+"¿Qué quieres hacer en la Riviera Maya?": "What do you want to do in the Riviera Maya?",
+"Cozumel, Isla Mujeres, Chichén Itzá": "Cozumel, Isla Mujeres, Chichén Itzá",
+"Xcaret, Xel-Há, Xplor y más": "Xcaret, Xel-Há, Xplor and more",
+"Más de 45 yates privados": "Over 45 private yachts",
+"Buggy, Jimny o compacto": "Buggy, Jimny or compact",
+"Del aeropuerto a tu hotel": "From the airport to your hotel",
+"Siempre te contesta una persona del equipo de Benova Travel": "A real person from the Benova Travel team always answers you",
+"Precio todo incluido, sin pagos allá": "All-inclusive price, nothing to pay there",
+"Todos los días de 8 AM a 9 PM": "Every day from 8 AM to 9 PM",
+"Tours, parques, yates, renta de autos y transportaciones en la Riviera Maya, con atención personal del equipo de Benova Travel. Tú solo disfruta, nosotros nos encargamos del resto.": "Tours, parks, yachts, car rentals and transportation in the Riviera Maya, with personal attention from the Benova Travel team. You just enjoy, we take care of the rest.",
+"En el equipo de Benova Travel siempre hay una persona detrás que te contesta. Escríbenos con confianza lo que necesites, desde tu tour hasta dónde cenar esa noche, y nos encargamos de que te sientas seguro y bien atendido de principio a fin.": "At Benova Travel there is always a real person answering you. Write to us about anything you need, from your tour to where to have dinner that night, and we make sure you feel safe and well looked after from start to finish.",
+"Los parques de la Riviera Maya, con su precio oficial.": "The parks of the Riviera Maya, at their official price.",
+"Te llevamos del aeropuerto a tu hotel y de regreso.": "We take you from the airport to your hotel and back.",
+"Nuestros tours favoritos, con todo lo que incluyen a la vista.": "Our favorite tours, with everything they include in plain sight.",
+"Lo más destacado de cada ciudad": "The best of each city",
+"Restaurantes de renombre en Playa del Carmen, Tulum, Cancún, Puerto Morelos y Cozumel, todos con 4.6 estrellas o más en Google. Dinos cuál te gusta y te ayudamos con tu reservación.": "Well-known restaurants in Playa del Carmen, Tulum, Cancún, Puerto Morelos and Cozumel, all rated 4.6 stars or more on Google. Tell us which one you like and we will help you with your reservation.",
+"Ver ubicación en Google Maps": "See location on Google Maps",
+"Foto de referencia: mar de Playa del Carmen": "Reference photo: the sea at Playa del Carmen",
+"Foto de referencia: cenote de la zona de Tulum": "Reference photo: a cenote in the Tulum area",
+"Foto de referencia: mar de Cozumel": "Reference photo: the sea at Cozumel",
+"Foto de referencia: playa de Cancún": "Reference photo: a beach in Cancún",
+"Foto de referencia: playa del Caribe mexicano": "Reference photo: a Mexican Caribbean beach",
+"Puerto Morelos": "Puerto Morelos",
+"Mariscos y mexicana": "Seafood and Mexican",
+"Cocina casera mexicana": "Mexican home cooking",
+"Cerca de la plaza principal, con terraza en la azotea. Tacos de birria, ceviche y molcajete.": "Near the main square, with a rooftop terrace. Birria tacos, ceviche and molcajete.",
+"Palapa con música en vivo. Piña rellena de mariscos y camarones al coco.": "A palapa with live music. Seafood-stuffed pineapple and coconut shrimp.",
+"Comida mexicana hecha en casa, con terraza. Enmoladas y huevos motuleños.": "Homestyle Mexican food with a terrace. Enmoladas and huevos motuleños.",
+"Combo ferry + renta": "Ferry + rental combo",
+"Ferry redondo desde Playa del Carmen y tu auto en Cozumel, en un solo paquete.": "Round-trip ferry from Playa del Carmen and your car in Cozumel, in one package.",
+"Precio todo incluido, sin pagos extra": "All-inclusive price, no extra charges",
+"Te atendemos todos los días de la semana": "We are here for you every day of the week",
+"Restaurantes, clubes de playa, bares y antros de renombre en Playa del Carmen, Tulum, Cancún, Puerto Morelos y Cozumel, todos con 4.6 estrellas o más en Google, y los eventos de fin de año. Dinos cuál te gusta y te ayudamos con tu reservación.": "Renowned restaurants, beach clubs, bars and nightclubs in Playa del Carmen, Tulum, Cancún, Puerto Morelos and Cozumel, all rated 4.6 stars or more on Google, plus New Year's events. Tell us which one you like and we'll help you book.",
+"Restaurantes": "Restaurants",
+"Clubes de playa": "Beach clubs",
+"Bares": "Bars",
+"Antros": "Nightclubs",
+"Eventos de fin de año": "New Year's events",
+"Tipo de lugar": "Type of place",
+"Ver fotos y ubicación en Google Maps": "See photos and location on Google Maps",
+"Club de playa": "Beach club",
+"Club de playa y restaurante": "Beach club and restaurant",
+"Bar de coctelería": "Cocktail bar",
+"Bar": "Bar",
+"Bar de mojitos": "Mojito bar",
+"Bar en la selva": "Jungle bar",
+"Bar speakeasy": "Speakeasy bar",
+"Cantina": "Cantina",
+"Bar en azotea": "Rooftop bar",
+"Bar y parrilla": "Bar and grill",
+"Antro en azotea": "Rooftop nightclub",
+"Antro": "Nightclub",
+"Club en la selva": "Jungle club",
+"Lounge y antro": "Lounge and nightclub",
+"Antro speakeasy": "Speakeasy nightclub",
+"Festival de Año Nuevo": "New Year's festival",
+"Fiesta de Año Nuevo": "New Year's party",
+"31 dic, 6 PM, al 1 ene, 6 AM": "Dec 31, 6 PM, to Jan 1, 6 AM",
+"31 dic, cena 8 PM y fiesta 10 PM": "Dec 31, dinner 8 PM and party 10 PM",
+"Club de playa todo incluido en la costa sur, con alberca, bar en el agua y actividades.": "All-inclusive beach club on the south coast, with a pool, swim-up bar and activities.",
+"Junto a un arrecife poco profundo, ideal para snorkel, con paquetes de bienvenida o todo incluido.": "Next to a shallow reef, great for snorkeling, with welcome or all-inclusive packages.",
+"Ambiente tranquilo con alberca, vista al mar y snorkel; la entrada se usa como consumo.": "Relaxed spot with a pool, ocean views and snorkeling; the entry fee counts toward food and drinks.",
+"En la Zona Hotelera, frente al mar, con alberca y buena atención.": "In the Hotel Zone, on the beach, with a pool and friendly service.",
+"Club de playa estilo Bali en la Zona Hotelera, con alberca, camastros, DJ y música en vivo.": "Bali-style beach club in the Hotel Zone, with a pool, daybeds, a DJ and live music.",
+"Bar tiki con cocteles tropicales en el centro de Playa del Carmen.": "Tiki bar with tropical cocktails in downtown Playa del Carmen.",
+"Bar tiki íntimo con cocteles de ron hechos a mano.": "Intimate tiki bar with handcrafted rum cocktails.",
+"Bar relajado con música en vivo, para conocer gente en el centro.": "Laid-back bar with live music, a good place to meet people downtown.",
+"Mojitos de caña recién molida y música en vivo en Tulum Centro.": "Mojitos with fresh-pressed sugarcane and live music in downtown Tulum.",
+"Bar al aire libre en plena selva, con DJ, karaoke y música en vivo.": "Open-air bar in the jungle, with a DJ, karaoke and live music.",
+"Cocteles de autor y cerveza de la casa en La Veleta.": "Signature cocktails and house beer in La Veleta.",
+"Speakeasy con cocteles de mezcal y música en vivo.": "Speakeasy with mezcal cocktails and live music.",
+"Cantina local con chelas y cocteles hechos a mano.": "Local cantina with cold beer and handcrafted cocktails.",
+"Azotea en el centro con vista al mar y de los mejores atardeceres de la isla.": "Downtown rooftop with ocean views and some of the best sunsets on the island.",
+"Bar escondido tras una puerta secreta, con coctelería de inspiración marina.": "Hidden bar behind a secret door, with sea-inspired cocktails.",
+"A una cuadra de la playa, con margaritas y cocteles dos por uno.": "One block from the beach, with margaritas and two-for-one cocktails.",
+"Azotea sobre la Quinta Avenida para bailar de noche.": "Rooftop over Fifth Avenue for dancing at night.",
+"Antro con DJ en el centro, con más ambiente viernes y sábado.": "Downtown club with DJs, busiest on Friday and Saturday.",
+"Antro de música house con espectáculos y servicio de mesa.": "House music club with shows and table service.",
+"Club nocturno en medio de la selva, sobre la carretera a Boca Paila.": "Nightclub in the jungle, on the road to Boca Paila.",
+"Lounge elegante con música seleccionada para bailar.": "Elegant lounge with curated music for dancing.",
+"Antro con concepto speakeasy, abre viernes y sábado.": "Speakeasy-style nightclub, open Friday and Saturday.",
+"Festival gratuito en el Parque Fundadores con Uzielito Mix, YoSoyMatt, Rosa Pistola y más. Fuente: Heraldo de Quintana Roo y Riviera Maya News, 22 dic.": "Free festival at Parque Fundadores with Uzielito Mix, YoSoyMatt, Rosa Pistola and more. Source: Heraldo de Quintana Roo and Riviera Maya News, Dec 22.",
+"Fiesta frente al mar con boleto, solo mayores de 18. Fuente: Heraldo de Quintana Roo y Riviera Maya News, 22 dic.": "Beachfront party with tickets, 18 and over only. Source: Heraldo de Quintana Roo and Riviera Maya News, Dec 22.",
+"Cartel del evento": "Event poster",
+"31 de diciembre": "December 31",
+"New Year’s Eve Party en The Roof": "New Year’s Eve Party at The Roof",
+"Eventos": "Events",
+"La última del año en The Roof drinks & sounds, Quinta Avenida entre calles 4 y 6 Norte. Entrada sin cover.": "The last party of the year at The Roof drinks & sounds, Fifth Avenue between 4th and 6th Streets North. No cover.",
+"31 de diciembre, 10 PM": "December 31, 10 PM",
+"Reserva tus tickets con Benova": "Book your tickets with Benova",
+"Reserva con Benova": "Book with Benova",
+"SMK presenta una fiesta de Año Nuevo en Mangroove Sunset Grill, Zona Hotelera, con Raul Rico, Detreyo, Zton3, DJ NG e invitado especial. Solo mayores de 18.": "SMK presents a New Year’s party at Mangroove Sunset Grill, Hotel Zone, with Raul Rico, Detreyo, Zton3, DJ NG and a special guest. 18 and over only.",
+"Cena de Año Nuevo": "New Year's dinner",
+"Año Nuevo en 1945": "New Year at 1945",
+"Nochevieja con una experiencia gastronómica de lujo en 1945 Social Club, junto a Paseo del Carmen. Solo mayores de 18.": "New Year's Eve with a luxury dining experience at 1945 Social Club, next to Paseo del Carmen. 18 and over only.",
+"Cerca de ti en Playa del Carmen": "Near you in Playa del Carmen",
+"En Playa del Carmen": "In Playa del Carmen",
+"Cerca de ti en Tulum": "Near you in Tulum",
+"En Tulum": "In Tulum",
+"Cerca de ti en Cancún": "Near you in Cancún",
+"En Cancún": "In Cancún",
+"Cerca de ti en Puerto Morelos": "Near you in Puerto Morelos",
+"En Puerto Morelos": "In Puerto Morelos",
+"Cerca de ti en Cozumel": "Near you in Cozumel",
+"En Cozumel": "In Cozumel",
+"Eventos en la Riviera Maya": "Events in the Riviera Maya",
+"Fiestas de Año Nuevo y la temporada de Zamna en Tulum. Reserva tus tickets con nosotros por WhatsApp.": "New Year's parties and the Zamna season in Tulum. Book your tickets with us on WhatsApp.",
+"Ver todos los eventos": "See all events",
+"Festival Zamna": "Zamna festival",
+"Renaissance Tulum Año Nuevo": "Renaissance Tulum New Year's Eve",
+"Amnesia 50 años": "Amnesia 50 Years",
+"Anyma presenta ÆDEN": "Anyma presents ÆDEN",
+"Adriatique presenta X": "Adriatique presents X",
+"Adam Port, cierre de temporada": "Adam Port, closing night",
+"2 de enero, 10 PM": "January 2, 10 PM",
+"4 de enero, 10 PM": "January 4, 10 PM",
+"6 de enero, 10 PM": "January 6, 10 PM",
+"8 de enero, 10 PM": "January 8, 10 PM",
+"10 de enero, 10 PM": "January 10, 10 PM",
+"Sasha, Maceo Plex, Ida Engberg y Sébastien Léger para recibir el año en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.": "Sasha, Maceo Plex, Ida Engberg and Sébastien Léger ring in the new year at Zamna. Km 200 on Highway 307, Tulum. 18 and over only.",
+"DJ Tennis, Adam Ten, Josh Baker y Mar-T en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.": "DJ Tennis, Adam Ten, Josh Baker and Mar-T at Zamna. Km 200 on Highway 307, Tulum. 18 and over only.",
+"Anyma y CamelPhat con más artistas en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.": "Anyma and CamelPhat with more artists at Zamna. Km 200 on Highway 307, Tulum. 18 and over only.",
+"Black Coffee en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.": "Black Coffee at Zamna. Km 200 on Highway 307, Tulum. 18 and over only.",
+"Adriatique, WhoMadeWho y Mind Against en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.": "Adriatique, WhoMadeWho and Mind Against at Zamna. Km 200 on Highway 307, Tulum. 18 and over only.",
+"Adam Port con SG Lewis y Acid Pauli cierran la temporada de Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.": "Adam Port with SG Lewis and Acid Pauli close the Zamna season. Km 200 on Highway 307, Tulum. 18 and over only.",
+"Hospedaje": "Stays",
+"Departamentos en Playa del Carmen": "Apartments in Playa del Carmen",
+"Departamentos seleccionados por el equipo de Benova Travel, con precio por noche y reservación directa con nosotros.": "Apartments chosen by the Benova Travel team, with nightly prices and booking directly with us.",
+"Muy pronto": "Coming soon",
+"Estamos preparando nuestros departamentos": "We're getting our apartments ready",
+"Muy pronto verás aquí cada departamento con sus fotos, la zona y el precio por noche. Si ya buscas dónde quedarte, escríbenos y te ayudamos.": "Soon you'll see each apartment here with photos, the area and the nightly price. If you're already looking for a place to stay, message us and we'll help.",
+"Restaurantes, clubes de playa, bares y antros de renombre en Playa del Carmen, Tulum, Cancún, Puerto Morelos y Cozumel, con su calificación de Google, y los eventos de fin de año. Dinos cuál te gusta y te ayudamos con tu reservación.": "Renowned restaurants, beach clubs, bars and nightclubs in Playa del Carmen, Tulum, Cancún, Puerto Morelos and Cozumel, with their Google rating, plus New Year's events. Tell us which one you like and we'll help you book.",
+"Club de playa frente al mar en la calle 28, con camastros, DJ y cocteles.": "Beachfront club on 28th Street, with sunbeds, a DJ and cocktails."
 };
 class DCLogic{constructor(props){this.props=props||{};this.state={};}
  setState(p){Object.assign(this.state,p);render();}}
 
+// Clave de Google Maps: Netlify la pone al publicar desde la variable GOOGLE_MAPS_KEY. Sin variable = fotos de referencia de Benova.
+const GMAPS_KEY = '__GMAPS_KEY__'.indexOf('__') === 0 ? '' : '__GMAPS_KEY__';
+const HOME_EVENTS = ['New Year’s Eve Party en The Roof', 'Año Nuevo en 1945', 'Monkey Saastal New Year', 'Renaissance Tulum Año Nuevo'];
+const RECS = [['Playa del Carmen', 'Mariscos y bar de crudos', 'Kascabal', '4.8', '2,094', 'En plena Quinta Avenida, en un jardín tipo selva. Pescado al estilo Tulum, ostiones y pulpo zarandeado.', 'ChIJieJFhRNDTo8RLOmpsv5jcPY', 'rest'],['Playa del Carmen', 'Mexicana y desayunos', 'La Cueva del Chango', '4.6', '10,130', 'Un clásico de Playa entre árboles y agua. Huevos motuleños, chilaquiles y opciones veganas.', 'ChIJL7nomStDTo8RIij3JFRGkPA', 'rest'],['Playa del Carmen', 'Cocina de playa', 'Lido | Cocina de Playa', '4.6', '3,048', 'Para comer con los pies en la arena, con música en vivo y cocteles.', 'ChIJX_8cQDBDTo8RFvJHrHYMKPU', 'rest'],['Tulum', 'Mariscos', 'La Negra Tomasa', '4.8', '7,303', 'Mariscos en el centro de Tulum con patio y terraza. Su aguachile y los tacos de pulpo son los favoritos.', 'ChIJO22eVazRT48ReD5TmZRH-PY', 'rest'],['Tulum', 'Mariscos del sur de México', 'El Cayuco Tulum', '4.9', '1,524', 'Lugar tranquilo y con buen precio. Empanadas de jaiba y pescado del día.', 'ChIJe3NfoiTRT48RQvr51vmHAGM', 'rest'],['Tulum', 'Mexicana', 'Fridas Tulum', '4.8', '1,915', 'Comida mexicana bien sazonada en un jardín con terraza, con menú para niños.', 'ChIJ5-3YdeTRT48Rnv7h3Jz7Pps', 'rest'],['Cozumel', 'Mexicana y mariscos', 'Casa Mission', '4.6', '3,097', 'Una hacienda con jardín y música en vivo. Sopa de lima, fajitas y margaritas.', 'ChIJTxhsBTQ1o5URqKf4Pm4bs6M', 'rest'],['Cozumel', 'Mexicana de autor', 'La Inombrable', '4.8', '492', 'Frente al malecón y a unos pasos del muelle del ferry, con vista al atardecer.', 'ChIJ373ZECpZTo8RDZSOSVeW5yU', 'rest'],['Cozumel', 'Cocina maya', 'Ix Kool', '4.8', '961', 'Cocina maya tradicional con técnicas antiguas. Panuchos y platillos de la península.', 'ChIJyyBPVBJXTo8RWXy-OiT1e20', 'rest'],['Cancún', 'Mariscos', 'Fred’s', '4.8', '7,939', 'Junto a la laguna en la Zona Hotelera. Camarones al coco, pulpo y langosta.', 'ChIJCaot178oTI8RZ0pdSbvuIro', 'rest'],['Cancún', 'Argentina, cortes y mariscos', 'Puerto Madero Cancún', '4.7', '3,586', 'Cortes y mariscos frente a la laguna Nichupté, con vista al atardecer.', 'ChIJWZj5akAqTI8RuGyk8zpU6mw', 'rest'],['Cancún', 'Mariscos frente al mar', 'El Timón de Cancún', '4.7', '8,616', 'Casi 50 años sirviendo mariscos frescos en la playa de Punta Cancún.', 'ChIJleC0jZAsTI8RziUz09IVbf0', 'rest'],['Puerto Morelos', 'Mexicana', 'El Charro', '4.7', '326', 'Cerca de la plaza principal, con terraza en la azotea. Tacos de birria, ceviche y molcajete.', 'ChIJ-xfvDpyJTo8RhD-JotkBx7c', 'rest'],['Puerto Morelos', 'Mariscos y mexicana', 'La Choza del Puerto', '4.7', '648', 'Palapa con música en vivo. Piña rellena de mariscos y camarones al coco.', 'ChIJrXWEDqWJTo8RiI7od8AQGKY', 'rest'],['Puerto Morelos', 'Cocina casera mexicana', 'Lola y Moya', '4.7', '757', 'Comida mexicana hecha en casa, con terraza. Enmoladas y huevos motuleños.', 'ChIJo0mX4UOITo8RVWzSu7S9z3k', 'rest'],['Cozumel', 'Club de playa', 'Mr Sanchos Beach Club', '4.7', '9,499', 'Club de playa todo incluido en la costa sur, con alberca, bar en el agua y actividades.', 'ChIJ965kftNTTo8R4Ji9DZJYOCE', 'club'],['Cozumel', 'Club de playa', 'Skyreef Beach Club', '4.6', '4,061', 'Junto a un arrecife poco profundo, ideal para snorkel, con paquetes de bienvenida o todo incluido.', 'ChIJYXkqXRNRTo8R7uGYCTznDOQ', 'club'],['Cozumel', 'Club de playa y restaurante', 'Buccanos', '4.6', '3,285', 'Ambiente tranquilo con alberca, vista al mar y snorkel; la entrada se usa como consumo.', 'ChIJ04YADvdYTo8RyYCOU9bZ4wQ', 'club'],['Cancún', 'Club de playa', 'Coco’s Beach Club Cancún', '4.6', '256', 'En la Zona Hotelera, frente al mar, con alberca y buena atención.', 'ChIJP_Rk0DkoTI8RzIU6HE2Rbcg', 'club'],['Playa del Carmen', 'Club de playa', 'Santino Beach Club', '4.1', '15', 'Club de playa frente al mar en la calle 28, con camastros, DJ y cocteles.', 'ChIJJTaSN-dDTo8Rpcu7BcCRnco', 'club'],['Tulum', 'Club de playa', 'Tantra Beach Club', '4.9', '5,800', 'Club de playa estilo Bali en la Zona Hotelera, con alberca, camastros, DJ y música en vivo.', 'ChIJ9TlAMEvXT48RuwyZYlXKWu0', 'club'],['Playa del Carmen', 'Bar de coctelería', 'The Lost Tiki', '4.7', '1,249', 'Bar tiki con cocteles tropicales en el centro de Playa del Carmen.', 'ChIJIxyKwgwrTI8RZcmkTDo_nyY', 'bar'],['Playa del Carmen', 'Bar de coctelería', 'Ola ‘Ola Cocktail Bar', '4.9', '147', 'Bar tiki íntimo con cocteles de ron hechos a mano.', 'ChIJH-7rWs1DTo8R5DRmWmwkqQE', 'bar'],['Playa del Carmen', 'Bar', 'The Red Room Bar', '4.8', '173', 'Bar relajado con música en vivo, para conocer gente en el centro.', 'ChIJhSe4YQBDTo8RQ-A9es7gPfo', 'bar'],['Tulum', 'Bar de mojitos', 'Batey Mojito & Guarapo Bar', '4.7', '2,674', 'Mojitos de caña recién molida y música en vivo en Tulum Centro.', 'ChIJl8swoFTRT48RAJmcTldL2Z8', 'bar'],['Tulum', 'Bar en la selva', 'Ancestral Jungle Bar', '4.8', '286', 'Bar al aire libre en plena selva, con DJ, karaoke y música en vivo.', 'ChIJWQUc28TRT48RD7lLftdWRsA', 'bar'],['Tulum', 'Bar de coctelería', 'Quetzal Bar', '5.0', '182', 'Cocteles de autor y cerveza de la casa en La Veleta.', 'ChIJWQw5CwDXT48RxGU7KFVpT5s', 'bar'],['Cancún', 'Bar speakeasy', 'Sigfrido', '4.6', '94', 'Speakeasy con cocteles de mezcal y música en vivo.', 'ChIJaSGjSxstTI8RVRE0yMd5BNI', 'bar'],['Cancún', 'Cantina', 'LATOSO Bar', '5.0', '79', 'Cantina local con chelas y cocteles hechos a mano.', 'ChIJ63f72f0tTI8RKbIoKSiVJV0', 'bar'],['Cozumel', 'Bar en azotea', 'Rooftop 2149 Bar', '5.0', '60', 'Azotea en el centro con vista al mar y de los mejores atardeceres de la isla.', 'ChIJC1sIon5ZTo8RpVrtnuEfqSA', 'bar'],['Puerto Morelos', 'Bar speakeasy', 'Fisherman’s Speakeasy', '4.9', '207', 'Bar escondido tras una puerta secreta, con coctelería de inspiración marina.', 'ChIJH7G3noqJTo8RB6aMoYpw_y8', 'bar'],['Puerto Morelos', 'Bar y parrilla', 'Blue Morelos', '4.7', '942', 'A una cuadra de la playa, con margaritas y cocteles dos por uno.', 'ChIJ21hmeUKITo8RCbTT_2UQqT8', 'bar'],['Playa del Carmen', 'Antro en azotea', 'Clandestino Rooftop', '4.8', '5,203', 'Azotea sobre la Quinta Avenida para bailar de noche.', 'ChIJ9-p2xShDTo8Rm8nqIwSWTIk', 'antro'],['Playa del Carmen', 'Antro', 'Mezontle', '4.6', '500', 'Antro con DJ en el centro, con más ambiente viernes y sábado.', 'ChIJw6lwYpFDTo8RbpReKMnQwB0', 'antro'],['Tulum', 'Antro', 'Bonbonniere Tulum', '4.7', '2,236', 'Antro de música house con espectáculos y servicio de mesa.', 'ChIJR9vscgrRT48RCsqDnAgYz5c', 'antro'],['Tulum', 'Club en la selva', 'Tehmplo', '4.8', '101', 'Club nocturno en medio de la selva, sobre la carretera a Boca Paila.', 'ChIJH3-PEvTRT48R3SaAFRm_vNM', 'antro'],['Cozumel', 'Lounge y antro', 'El Cielo Lounge Bar', '4.8', '120', 'Lounge elegante con música seleccionada para bailar.', 'ChIJB55MtS9ZTo8RoCDvNLvY48U', 'antro'],['Cozumel', 'Antro speakeasy', 'Asteria Speakeasy Nightclub', '4.7', '45', 'Antro con concepto speakeasy, abre viernes y sábado.', 'ChIJyYCmIwBZTo8R760eV-HQHbo', 'antro'],['Playa del Carmen', 'Festival de Año Nuevo', 'De Sol a Sol', '', '31 dic, 6 PM, al 1 ene, 6 AM', 'Festival gratuito en el Parque Fundadores con Uzielito Mix, YoSoyMatt, Rosa Pistola y más. Fuente: Heraldo de Quintana Roo y Riviera Maya News, 22 dic.', '', 'evento', '', 'Pregunta por WhatsApp'],['Tulum', 'Fiesta de Año Nuevo', 'White Party en Ahau Tulum', '', '31 dic, cena 8 PM y fiesta 10 PM', 'Fiesta frente al mar con boleto, solo mayores de 18. Fuente: Heraldo de Quintana Roo y Riviera Maya News, 22 dic.', '', 'evento', '', 'Reserva tus tickets con Benova'],['Playa del Carmen', 'Fiesta de Año Nuevo', 'New Year’s Eve Party en The Roof', '', '31 de diciembre', 'La última del año en The Roof drinks & sounds, Quinta Avenida entre calles 4 y 6 Norte. Entrada sin cover.', 'ChIJO5Qv0g9DTo8R6XbZI_nznWw', 'evento', 'img/the-roof-ano-nuevo.jpg', 'Reserva con Benova'],['Cancún', 'Fiesta de Año Nuevo', 'Monkey Saastal New Year', '', '31 de diciembre, 10 PM', 'SMK presenta una fiesta de Año Nuevo en Mangroove Sunset Grill, Zona Hotelera, con Raul Rico, Detreyo, Zton3, DJ NG e invitado especial. Solo mayores de 18.', 'ChIJXz7yNd2DTo8RW5amsplPB_M', 'evento', 'img/smk-monkey-saastal.jpg', 'Reserva tus tickets con Benova'],['Playa del Carmen', 'Cena de Año Nuevo', 'Año Nuevo en 1945', '', '31 de diciembre', 'Nochevieja con una experiencia gastronómica de lujo en 1945 Social Club, junto a Paseo del Carmen. Solo mayores de 18.', 'ChIJiZqc1G9DTo8RuBZmIibY9jc', 'evento', 'img/1945-ano-nuevo-v2.jpg', 'Reserva con Benova'],['Tulum', 'Festival Zamna', 'Renaissance Tulum Año Nuevo', '', '31 de diciembre, 10 PM', 'Sasha, Maceo Plex, Ida Engberg y Sébastien Léger para recibir el año en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.', '', 'evento', 'img/zamna-1.jpg', 'Reserva tus tickets con Benova'],['Tulum', 'Festival Zamna', 'Amnesia 50 años', '', '2 de enero, 10 PM', 'DJ Tennis, Adam Ten, Josh Baker y Mar-T en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.', '', 'evento', 'img/zamna-2.jpg', 'Reserva tus tickets con Benova'],['Tulum', 'Festival Zamna', 'Anyma presenta ÆDEN', '', '4 de enero, 10 PM', 'Anyma y CamelPhat con más artistas en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.', '', 'evento', 'img/zamna-3.jpg', 'Reserva tus tickets con Benova'],['Tulum', 'Festival Zamna', 'Black Coffee', '', '6 de enero, 10 PM', 'Black Coffee en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.', '', 'evento', 'img/zamna-4.jpg', 'Reserva tus tickets con Benova'],['Tulum', 'Festival Zamna', 'Adriatique presenta X', '', '8 de enero, 10 PM', 'Adriatique, WhoMadeWho y Mind Against en Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.', '', 'evento', 'img/zamna-5.jpg', 'Reserva tus tickets con Benova'],['Tulum', 'Festival Zamna', 'Adam Port, cierre de temporada', '', '10 de enero, 10 PM', 'Adam Port con SG Lewis y Acid Pauli cierran la temporada de Zamna. Km 200 de la carretera 307, Tulum. Solo mayores de 18.', '', 'evento', 'img/zamna-6.jpg', 'Reserva tus tickets con Benova']];
 const YACHTS = [["Azimut Flybridge 84", "img/2bc0ba1689c0.jpg", "Yate Azimut Flybridge 84 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Azimut%20Flybridge%2084%20%2815%20personas%29", ["yates/y01-01.jpg", "yates/y01-02.jpg", "yates/y01-03.jpg", "yates/y01-04.jpg", "yates/y01-05.jpg", "yates/y01-06.jpg"]], ["Azimut 58 ft", "img/495c478d8dcf.jpg", "Yate Azimut 58 ft en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Azimut%2058%20ft%20%2815%20personas%29", ["yates/y02-01.jpg", "yates/y02-02.jpg", "yates/y02-03.jpg", "yates/y02-04.jpg", "yates/y02-05.jpg", "yates/y02-06.jpg"]], ["Azimut 80", "img/ac6f85ab3f8e.jpg", "Yate Azimut 80 en el mar turquesa de Cancún", "Hasta 20 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Azimut%2080%20%2820%20personas%29", ["yates/y03-01.jpg", "yates/y03-02.jpg", "yates/y03-03.jpg", "yates/y03-04.jpg", "yates/y03-05.jpg", "yates/y03-06.jpg"]], ["Azimut 95", "img/88417c0d88e4.jpg", "Yate Azimut 95 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Azimut%2095%20%2815%20personas%29", ["yates/y04-01.jpg", "yates/y04-02.jpg", "yates/y04-03.jpg", "yates/y04-04.jpg", "yates/y04-05.jpg", "yates/y04-06.jpg"]], ["Catamarán de lujo", "img/f61e5b2f1e88.jpg", "Yate Catamarán de lujo en el mar turquesa de Cancún", "Hasta 50 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Catamar%C3%A1n%20de%20lujo%20%2850%20personas%29", ["yates/y05-01.jpg", "yates/y05-02.jpg", "yates/y05-03.jpg", "yates/y05-04.jpg", "yates/y05-05.jpg", "yates/y05-06.jpg"]], ["Catamarán Flybridge 45", "img/f9c5f77f1937.jpg", "Yate Catamarán Flybridge 45 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Catamar%C3%A1n%20Flybridge%2045%20%2815%20personas%29", ["yates/y06-01.jpg", "yates/y06-02.jpg", "yates/y06-03.jpg", "yates/y06-04.jpg", "yates/y06-05.jpg", "yates/y06-06.jpg"]], ["Cruiser 40 ft", "img/399254df7a5c.jpg", "Yate Cruiser 40 ft en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Cruiser%2040%20ft%20%2812%20personas%29", ["yates/y07-01.jpg", "yates/y07-02.jpg", "yates/y07-03.jpg", "yates/y07-04.jpg"]], ["Dynacraft 80", "img/f42ca13288ea.jpg", "Yate Dynacraft 80 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Dynacraft%2080%20%2815%20personas%29", ["yates/y08-01.jpg", "yates/y08-02.jpg", "yates/y08-03.jpg", "yates/y08-04.jpg", "yates/y08-05.jpg", "yates/y08-06.jpg"]], ["Fairline Squadron 65", "img/af5865dd95a9.jpg", "Yate Fairline Squadron 65 en el mar turquesa de Cancún", "Hasta 20 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Fairline%20Squadron%2065%20%2820%20personas%29", ["yates/y09-01.jpg", "yates/y09-02.jpg", "yates/y09-03.jpg", "yates/y09-04.jpg", "yates/y09-05.jpg", "yates/y09-06.jpg"]], ["Flybridge 2020 55", "img/dcb092f60daa.jpg", "Yate Flybridge 2020 55 en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Flybridge%202020%2055%20%2812%20personas%29", ["yates/y10-01.jpg", "yates/y10-02.jpg", "yates/y10-03.jpg", "yates/y10-04.jpg", "yates/y10-05.jpg", "yates/y10-06.jpg"]], ["Four Winns 26", "img/59483dfe8adf.jpg", "Yate Four Winns 26 en el mar turquesa de Cancún", "Hasta 8 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Four%20Winns%2026%20%288%20personas%29", ["yates/y11-01.jpg", "yates/y11-02.jpg", "yates/y11-03.jpg", "yates/y11-04.jpg", "yates/y11-05.jpg", "yates/y11-06.jpg"]], ["Four Winns 30", "img/4f90bc9c4bcc.jpg", "Yate Four Winns 30 en el mar turquesa de Cancún", "Hasta 8 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Four%20Winns%2030%20%288%20personas%29", ["yates/y12-01.jpg", "yates/y12-02.jpg", "yates/y12-03.jpg", "yates/y12-04.jpg"]], ["Leopard 51", "img/8a315a5cacbc.jpg", "Yate Leopard 51 en el mar turquesa de Cancún", "Hasta 20 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Leopard%2051%20%2820%20personas%29", ["yates/y13-01.jpg", "yates/y13-02.jpg", "yates/y13-03.jpg", "yates/y13-04.jpg", "yates/y13-05.jpg", "yates/y13-06.jpg"]], ["Mastercraft", "img/1f6cae269c8e.jpg", "Yate Mastercraft en el mar turquesa de Cancún", "Hasta 10 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Mastercraft%20%2810%20personas%29", ["yates/y14-01.jpg", "yates/y14-02.jpg", "yates/y14-03.jpg", "yates/y14-04.jpg", "yates/y14-05.jpg"]], ["Pershing 5X 56", "img/b1b324b67b7f.jpg", "Yate Pershing 5X 56 en el mar turquesa de Cancún", "Hasta 9 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Pershing%205X%2056%20%289%20personas%29", ["yates/y15-01.jpg", "yates/y15-02.jpg", "yates/y15-03.jpg", "yates/y15-04.jpg", "yates/y15-05.jpg", "yates/y15-06.jpg"]], ["Prestige 50", "img/c661af4c6207.jpg", "Yate Prestige 50 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Prestige%2050%20%2815%20personas%29", ["yates/y16-01.jpg", "yates/y16-02.jpg", "yates/y16-03.jpg", "yates/y16-04.jpg", "yates/y16-05.jpg"]], ["Regal 27", "img/45d2e35ede6a.jpg", "Yate Regal 27 en el mar turquesa de Cancún", "Hasta 10 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Regal%2027%20%2810%20personas%29", ["yates/y17-01.jpg", "yates/y17-02.jpg", "yates/y17-03.jpg", "yates/y17-04.jpg", "yates/y17-05.jpg", "yates/y17-06.jpg"]], ["Regal 46", "img/1f5282310723.jpg", "Yate Regal 46 en el mar turquesa de Cancún", "Hasta 14 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Regal%2046%20%2814%20personas%29", ["yates/y18-01.jpg", "yates/y18-02.jpg", "yates/y18-03.jpg", "yates/y18-04.jpg", "yates/y18-05.jpg", "yates/y18-06.jpg"]], ["Sardine Marine 42", "img/004ce13aa953.jpg", "Yate Sardine Marine 42 en el mar turquesa de Cancún", "Hasta 10 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sardine%20Marine%2042%20%2810%20personas%29", ["yates/y19-01.jpg", "yates/y19-02.jpg", "yates/y19-03.jpg", "yates/y19-04.jpg", "yates/y19-05.jpg", "yates/y19-06.jpg"]], ["Sea Line 43", "img/3f39d6685a0b.jpg", "Yate Sea Line 43 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Line%2043%20%2815%20personas%29", ["yates/y20-01.jpg", "yates/y20-02.jpg", "yates/y20-03.jpg", "yates/y20-04.jpg", "yates/y20-05.jpg", "yates/y20-06.jpg"]], ["Sea Ray Flybridge 39", "img/e0e27c7a18c9.jpg", "Yate Sea Ray Flybridge 39 en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Flybridge%2039%20%2812%20personas%29", ["yates/y21-01.jpg", "yates/y21-02.jpg", "yates/y21-03.jpg", "yates/y21-04.jpg", "yates/y21-05.jpg", "yates/y21-06.jpg"]], ["Sea Ray Flybridge 40", "img/765c27598f9a.jpg", "Yate Sea Ray Flybridge 40 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Flybridge%2040%20%2815%20personas%29", ["yates/y22-01.jpg", "yates/y22-02.jpg", "yates/y22-03.jpg", "yates/y22-04.jpg", "yates/y22-05.jpg", "yates/y22-06.jpg"]], ["Sea Ray Flybridge 46", "img/268642a562a2.jpg", "Yate Sea Ray Flybridge 46 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Flybridge%2046%20%2815%20personas%29", ["yates/y23-01.jpg", "yates/y23-02.jpg", "yates/y23-03.jpg", "yates/y23-04.jpg", "yates/y23-05.jpg", "yates/y23-06.jpg"]], ["Sea Ray Sundancer 40", "img/038eaf92a159.jpg", "Yate Sea Ray Sundancer 40 en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Sundancer%2040%20%2812%20personas%29", ["yates/y24-01.jpg", "yates/y24-02.jpg", "yates/y24-03.jpg", "yates/y24-04.jpg", "yates/y24-05.jpg", "yates/y24-06.jpg"]], ["Sea Ray Sundancer 45", "img/6076f02c9cbf.jpg", "Yate Sea Ray Sundancer 45 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Sundancer%2045%20%2815%20personas%29", ["yates/y25-01.jpg", "yates/y25-02.jpg", "yates/y25-03.jpg", "yates/y25-04.jpg", "yates/y25-05.jpg", "yates/y25-06.jpg"]], ["Sea Ray Sundancer 46", "img/68801b9933be.jpg", "Yate Sea Ray Sundancer 46 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Sundancer%2046%20%2815%20personas%29", ["yates/y26-01.jpg", "yates/y26-02.jpg", "yates/y26-03.jpg", "yates/y26-04.jpg", "yates/y26-05.jpg", "yates/y26-06.jpg"]], ["Sea Ray Sundancer 47", "img/8101884a2572.jpg", "Yate Sea Ray Sundancer 47 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Sundancer%2047%20%2815%20personas%29", ["yates/y27-01.jpg", "yates/y27-02.jpg", "yates/y27-03.jpg", "yates/y27-04.jpg", "yates/y27-05.jpg", "yates/y27-06.jpg"]], ["Sea Ray Sundancer 52", "img/9f3e6dbb41f2.jpg", "Yate Sea Ray Sundancer 52 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%20Sundancer%2052%20%2815%20personas%29", ["yates/y28-01.jpg", "yates/y28-02.jpg", "yates/y28-03.jpg", "yates/y28-04.jpg", "yates/y28-05.jpg", "yates/y28-06.jpg"]], ["Sea Ray 35 ft", "img/edb6527ba846.jpg", "Yate Sea Ray 35 ft en el mar turquesa de Cancún", "Hasta 10 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2035%20ft%20%2810%20personas%29", ["yates/y29-01.jpg", "yates/y29-02.jpg", "yates/y29-03.jpg", "yates/y29-04.jpg", "yates/y29-05.jpg", "yates/y29-06.jpg"]], ["Sea Ray 36 ft", "img/db2632bf5111.jpg", "Yate Sea Ray 36 ft en el mar turquesa de Cancún", "Hasta 10 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2036%20ft%20%2810%20personas%29", ["yates/y30-01.jpg", "yates/y30-02.jpg", "yates/y30-03.jpg", "yates/y30-04.jpg", "yates/y30-05.jpg", "yates/y30-06.jpg"]], ["Sea Ray 36 ft", "img/d7ea92d84f18.jpg", "Yate Sea Ray 36 ft en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2036%20ft%20%2812%20personas%29", ["yates/y31-01.jpg", "yates/y31-02.jpg", "yates/y31-03.jpg", "yates/y31-04.jpg", "yates/y31-05.jpg", "yates/y31-06.jpg"]], ["Sea Ray 37", "img/c5ae563952aa.jpg", "Yate Sea Ray 37 en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2037%20%2812%20personas%29", ["yates/y32-01.jpg", "yates/y32-02.jpg", "yates/y32-03.jpg", "yates/y32-04.jpg", "yates/y32-05.jpg", "yates/y32-06.jpg"]], ["Sea Ray 38 ft", "img/390f9c720330.jpg", "Yate Sea Ray 38 ft en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2038%20ft%20%2812%20personas%29", ["yates/y33-01.jpg", "yates/y33-02.jpg", "yates/y33-03.jpg", "yates/y33-04.jpg", "yates/y33-05.jpg", "yates/y33-06.jpg"]], ["Sea Ray 40", "img/b53cc4aece93.jpg", "Yate Sea Ray 40 en el mar turquesa de Cancún", "Hasta 12 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2040%20%2812%20personas%29", ["yates/y34-01.jpg", "yates/y34-02.jpg", "yates/y34-03.jpg", "yates/y34-04.jpg", "yates/y34-05.jpg", "yates/y34-06.jpg"]], ["Sea Ray 44 Flybridge", "img/533a0b6877d2.jpg", "Yate Sea Ray 44 Flybridge en el mar turquesa de Cancún", "Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2044%20Flybridge", ["yates/y35-01.jpg", "yates/y35-02.jpg", "yates/y35-03.jpg", "yates/y35-04.jpg", "yates/y35-05.jpg", "yates/y35-06.jpg"]], ["Sea Ray 44", "img/891b9d250830.jpg", "Yate Sea Ray 44 en el mar turquesa de Cancún", "Hasta 13 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2044%20%2813%20personas%29", ["yates/y36-01.jpg", "yates/y36-02.jpg", "yates/y36-03.jpg", "yates/y36-04.jpg", "yates/y36-05.jpg", "yates/y36-06.jpg"]], ["Sea Ray 44", "img/ac0e03275f69.jpg", "Yate Sea Ray 44 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2044%20%2815%20personas%29", ["yates/y37-01.jpg", "yates/y37-02.jpg", "yates/y37-03.jpg", "yates/y37-04.jpg", "yates/y37-05.jpg", "yates/y37-06.jpg"]], ["Sea Ray 45", "img/206931d5eb4b.jpg", "Yate Sea Ray 45 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2045%20%2815%20personas%29", ["yates/y38-01.jpg", "yates/y38-02.jpg", "yates/y38-03.jpg", "yates/y38-04.jpg", "yates/y38-05.jpg", "yates/y38-06.jpg"]], ["Sea Ray 46", "img/0df25f6c1e9e.jpg", "Yate Sea Ray 46 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2046%20%2815%20personas%29", ["yates/y39-01.jpg", "yates/y39-02.jpg", "yates/y39-03.jpg", "yates/y39-04.jpg", "yates/y39-05.jpg", "yates/y39-06.jpg"]], ["Sea Ray 48", "img/6867c96f6043.jpg", "Yate Sea Ray 48 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2048%20%2815%20personas%29", ["yates/y40-01.jpg", "yates/y40-02.jpg", "yates/y40-03.jpg", "yates/y40-04.jpg", "yates/y40-05.jpg", "yates/y40-06.jpg"]], ["Sea Ray 50", "img/09ed5036ded7.jpg", "Yate Sea Ray 50 en el mar turquesa de Cancún", "Hasta 16 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2050%20%2816%20personas%29", ["yates/y41-01.jpg", "yates/y41-02.jpg", "yates/y41-03.jpg", "yates/y41-04.jpg", "yates/y41-05.jpg", "yates/y41-06.jpg"]], ["Sea Ray 60", "img/7157242ec9be.jpg", "Yate Sea Ray 60 en el mar turquesa de Cancún", "Hasta 25 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sea%20Ray%2060%20%2825%20personas%29", ["yates/y42-01.jpg", "yates/y42-02.jpg", "yates/y42-03.jpg", "yates/y42-04.jpg", "yates/y42-05.jpg", "yates/y42-06.jpg"]], ["Silverstone Yacht Sport 45", "img/fdc2b4714693.jpg", "Yate Silverstone Yacht Sport 45 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Silverstone%20Yacht%20Sport%2045%20%2815%20personas%29", ["yates/y43-01.jpg", "yates/y43-02.jpg", "yates/y43-03.jpg", "yates/y43-04.jpg", "yates/y43-05.jpg", "yates/y43-06.jpg"]], ["Sunseeker Manhattan 64 ft", "img/6192caf6bc25.jpg", "Yate Sunseeker Manhattan 64 ft en el mar turquesa de Cancún", "Hasta 10 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sunseeker%20Manhattan%2064%20ft%20%2810%20personas%29", ["yates/y44-01.jpg", "yates/y44-02.jpg", "yates/y44-03.jpg", "yates/y44-04.jpg", "yates/y44-05.jpg", "yates/y44-06.jpg"]], ["Sunseeker Predator 64", "img/ebf1adf01776.jpg", "Yate Sunseeker Predator 64 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sunseeker%20Predator%2064%20%2815%20personas%29", ["yates/y45-01.jpg", "yates/y45-02.jpg", "yates/y45-03.jpg", "yates/y45-04.jpg", "yates/y45-05.jpg", "yates/y45-06.jpg"]], ["Sunseeker San Remo 54", "img/22612e26cef7.jpg", "Yate Sunseeker San Remo 54 en el mar turquesa de Cancún", "Hasta 15 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sunseeker%20San%20Remo%2054%20%2815%20personas%29", ["yates/y46-01.jpg", "yates/y46-02.jpg", "yates/y46-03.jpg", "yates/y46-04.jpg", "yates/y46-05.jpg", "yates/y46-06.jpg"]], ["Sunseeker 120", "img/a602f3bebf73.jpg", "Yate Sunseeker 120 en el mar turquesa de Cancún", "Hasta 20 personas · Cancún", "https://wa.me/529844083794?text=Hola%2C%20quiero%20informes%20del%20yate%20Sunseeker%20120%20%2820%20personas%29", ["yates/y47-01.jpg", "yates/y47-02.jpg", "yates/y47-03.jpg", "yates/y47-04.jpg", "yates/y47-05.jpg", "yates/y47-06.jpg"]]];
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { cat: 'todos', open: 0, recCat: 'todos', detail: null, photo: 0, pack: 0, yacht: -1 }; }
+  constructor(props) { super(props); this.state = { cat: 'todos', open: 0, recCat: 'todos', detail: null, photo: 0, pack: 0, yacht: -1, view: 'inicio', recZone: 'todos', near: null }; this._gp = {}; setTimeout(() => this.loadPhotos(), 600); setTimeout(() => { try { if (typeof navigator !== 'undefined' && navigator.geolocation) navigator.geolocation.getCurrentPosition((pos) => this.setState({ near: [pos.coords.latitude, pos.coords.longitude] }), () => {}, { timeout: 8000, maximumAge: 3600000 }); } catch (e) {} }, 400); }
+  loadPhotos() {
+    if (!GMAPS_KEY || typeof fetch === 'undefined') return;
+    const ids = RECS.filter((r) => r[7] !== 'evento' && r[6]).map((r) => r[6]);
+    ids.forEach((id) => {
+      fetch('https://places.googleapis.com/v1/places/' + id + '?fields=photos&key=' + GMAPS_KEY)
+        .then((res) => res.ok ? res.json() : null)
+        .then((j) => {
+          const ph = j && j.photos && j.photos[0]; if (!ph) return;
+          const a = (ph.authorAttributions || [])[0] || {};
+          this._gp[id] = { src: 'https://places.googleapis.com/v1/' + ph.name + '/media?maxWidthPx=900&key=' + GMAPS_KEY, author: a.displayName || 'Google', uri: a.uri || 'https://maps.google.com' };
+          this.setState({ gpTick: Date.now() });
+        }).catch(() => {});
+    });
+  }
+  go(view, anchor, cat) { this.setState(Object.assign({ view, detail: null, yacht: -1 }, cat ? { cat } : {})); setTimeout(() => { const el = anchor && document.getElementById(anchor); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); }, 40); }
   renderVals() {
     const tours = [
       { anchor: 'tour-cozumel', incl: ["Ferry Redondo Xcaret Xailing desde Playa del Carmen, si lo necesitas", "5 horas en catamarán", "Snorkel en Palancar, Colombia, El Cielo y El Cielito", "Equipo de snorkel", "Comida y barra libre nacional a bordo", "Impuestos, sin pagos extra"], excl: ["Propinas"], cats: ['islas', 'cozumel'], img: 'img/3895f0cf511c.jpg', alt: 'Snorkel entre peces en el mar de Cozumel', badge: 'El más vendido', meta: 'Cozumel · Día completo · Salida 1 pm', name: 'Catamarán a Cozumel', includes: 'Snorkel en Palancar, Colombia, El Cielo y El Cielito. Barra libre nacional, comida y equipo de snorkel.', priceLabel: 'desde', price: '$1,250 MXN', priceNote: 'por adulto' },
@@ -886,13 +1141,22 @@ class Component extends DCLogic {
       'parque-kuza': [{ name: 'Day Pass', price: '$49 USD', note: 'por adulto; menores de 5 a 11: $29 USD', rates: [['Adulto', '$49 USD'], ['Menor de 5 a 11 años', '$29 USD']], incl: ['Acceso de 9:00 a 17:00', 'Playa con camastros y sombrillas', 'Caminata guiada por la naturaleza', 'Senderos, mirador y área de juegos', 'Baños, regaderas, estacionamiento y wifi'] }, { name: 'Full Experience', price: '$109 USD', note: 'por adulto; menores de 5 a 11: $79 USD', rates: [['Adulto', '$109 USD'], ['Menor de 5 a 11 años', '$79 USD']], incl: ['Todo lo del Day Pass', 'Parque acuático', 'Un circuito de tirolesas', 'Media hora de snorkel, kayak o paddle', 'Comida buffet mexicana', 'Bebidas: agua, refrescos, cerveza y cocteles'] }, { name: 'Ultimate Pass', price: 'Pregunta por WhatsApp', note: '', incl: ['Comida buffet', 'Barra libre nacional', 'Camastros y sombrillas', 'Parque acuático: toboganes, río lento y alberca de olas', 'Cata de tequila', 'Equipo de snorkel y kayak', 'Tirolesas y zona de aventura', 'Shows y música en vivo', 'Tranvía dentro del parque'] }]
     }; const gallery = (GAL[t.anchor] || (t.img ? [t.img] : [])); const packs = PACKS[t.anchor] || [{ name: t.name, price: t.price, note: t.priceNote }]; const noTip = ['tour-yates', 'tour-renta', 'tour-ferry-renta', 'tour-ferry', 'tour-traslados']; let excl = t.excl || []; if (noTip.indexOf(t.anchor) === -1) { excl = excl.filter((x) => !/por confirmar/i.test(x)); if (!excl.some((x) => /^propinas$/i.test(x))) excl = ['Propinas'].concat(excl); } return Object.assign({}, t, { gallery, packs, photoCount: gallery.length ? (gallery.length === 1 ? '1 foto' : gallery.length + ' fotos') : 'Fotos por agregar', hasGallery: gallery.length > 0, detailLabel: packs.length > 1 ? 'Ver fotos y ' + packs.length + ' paquetes' : 'Ver fotos y detalles', openDetail: () => this.setState({ detail: t.anchor, photo: 0, pack: 0, qty: null }), hasImg: !!t.img, noImg: !t.img, inclList: (t.incl || []).map((x) => ({ x })), hasIncl: (t.incl || []).length > 0, exclList: excl.map((x) => ({ x })), hasExcl: excl.length > 0, book: 'https://wa.me/529844083794?text=' + encodeURIComponent('Hola, quiero reservar: ' + t.name), ask: 'https://wa.me/529844083794?text=' + encodeURIComponent('Hola, tengo una pregunta sobre: ' + t.name) }); });
     const cat = this.state.cat;
-    const chipDefs = [['todos', 'Todos'], ['islas', 'Islas y mar'], ['cozumel', 'Cozumel'], ['cultura', 'Cultura maya'], ['traslados', 'Traslados'], ['renta', 'Renta de autos'], ['yates', 'Renta de yates'], ['paracaidas', 'Paracaídas'], ['parques', 'Parques'], ['aventura', 'Aventura']];
+    const chipDefs = [['todos', 'Todos'], ['islas', 'Islas y mar'], ['cozumel', 'Cozumel'], ['cultura', 'Cultura maya'], ['paracaidas', 'Paracaídas'], ['aventura', 'Aventura']];
     const chips = chipDefs.map(([id, label]) => {
       const on = id === cat;
       return { label, on, bg: on ? '#0E3A4F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E3A4F', border: on ? '#0E3A4F' : '#CFDDE1', pick: () => this.setState({ cat: id }) };
     });
-    const visibleTours = cat === 'todos' ? tours : tours.filter((t) => t.cats.indexOf(cat) !== -1);
+    const OTHER = ['parques', 'traslados', 'renta', 'yates'];
+    const isTour = (t) => !t.cats.some((c) => OTHER.indexOf(c) !== -1);
+    const sectionCat = cat === 'parques' || cat === 'traslados';
+    const rentaView = this.state.view === 'renta';
+    const visibleTours = rentaView ? tours.filter((t) => t.anchor === 'tour-ferry-renta') : sectionCat ? tours.filter((t) => t.cats.indexOf(cat) !== -1) : tours.filter((t) => isTour(t) && (cat === 'todos' || t.cats.indexOf(cat) !== -1));
+    const toursTitle = rentaView ? 'Combo ferry + renta' : cat === 'parques' ? 'Parques' : cat === 'traslados' ? 'Transportaciones' : '¿Qué quieres hacer?';
+    const toursSub = rentaView ? 'Ferry redondo desde Playa del Carmen y tu auto en Cozumel, en un solo paquete.' : cat === 'parques' ? 'Los parques de la Riviera Maya, con su precio oficial.' : cat === 'traslados' ? 'Te llevamos del aeropuerto a tu hotel y de regreso.' : 'Nuestros tours favoritos, con todo lo que incluyen a la vista.';
     const faqDefs = [
+      ['¿El precio incluye todo?', 'Sí. El precio que ves ya incluye la actividad, los impuestos y el transporte cuando el tour lo trae, para que no pagues nada allá. Lo que no incluye, como las propinas, lo ves en cada tour.'],
+      ['¿Cómo reservo?', 'Escríbenos por WhatsApp al 984 408 3794 con la actividad, la fecha y cuántas personas son. Te confirmamos lugar y precio antes de pagar.'],
+      ['¿En qué horario atienden?', 'Todos los días de 8 AM a 9 PM, por WhatsApp o por teléfono al 984 408 3794.'],
       ['¿El precio es por persona?', 'Sí. Los precios de los tours son por adulto. El precio para menores cambia en cada tour; pregúntanos por WhatsApp y te lo damos.'],
       ['¿Puedo preguntar antes de pagar?', 'Claro. Escríbenos por WhatsApp y te ayudamos a elegir el tour, la fecha y el punto de encuentro.'],
       ['¿La renta de autos en Cozumel pide depósito?', 'Sí, un depósito de $3,000 MXN reembolsable. Puedes dejarlo con tarjeta, efectivo o transferencia.'],
@@ -902,22 +1166,21 @@ class Component extends DCLogic {
       const open = this.state.open === i;
       return { q, a, open, sign: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : i }) };
     });
-    const recCat = this.state.recCat;
-    const recDefs = [['todos', 'Todo'], ['hoteles', 'Hoteles'], ['restaurantes', 'Restaurantes'], ['comida', 'Comida rica y barata'], ['lugares', 'Qué conocer']];
-    const recChips = recDefs.map(([id, label]) => {
-      const on = id === recCat;
-      return { label, on, bg: on ? '#0E3A4F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E3A4F', border: on ? '#0E3A4F' : '#CFDDE1', pick: () => this.setState({ recCat: id }) };
-    });
-    const recs = [
-      { cat: 'hoteles', type: 'Hotel', name: '[Nombre del hotel]', why: '[Por qué lo recomiendas]', where: '[Zona · rango de precio]', photoLabel: 'Foto del hotel' },
-      { cat: 'hoteles', type: 'Hotel', name: '[Nombre del hotel]', why: '[Por qué lo recomiendas]', where: '[Zona · rango de precio]', photoLabel: 'Foto del hotel' },
-      { cat: 'restaurantes', type: 'Restaurante', name: '[Nombre del restaurante]', why: '[Qué pedir ahí]', where: '[Zona · rango de precio]', photoLabel: 'Foto del restaurante' },
-      { cat: 'restaurantes', type: 'Restaurante', name: '[Nombre del restaurante]', why: '[Qué pedir ahí]', where: '[Zona · rango de precio]', photoLabel: 'Foto del restaurante' },
-      { cat: 'comida', type: 'Comida rica y barata', name: '[Nombre del lugarcito]', why: '[Qué pedir ahí]', where: '[Zona · precio aproximado]', photoLabel: 'Foto del lugar' },
-      { cat: 'comida', type: 'Comida rica y barata', name: '[Nombre del lugarcito]', why: '[Qué pedir ahí]', where: '[Zona · precio aproximado]', photoLabel: 'Foto del lugar' },
-      { cat: 'lugares', type: 'Qué conocer', name: '[Nombre del lugar]', why: '[Por qué vale la pena]', where: '[Zona]', photoLabel: 'Foto del lugar' }
-    ];
-    const visibleRecs = recCat === 'todos' ? recs : recs.filter((r) => r.cat === recCat);
+    const zones = [['todos', 'Todas las zonas'], ['Playa del Carmen', 'Playa del Carmen'], ['Tulum', 'Tulum'], ['Cancún', 'Cancún'], ['Puerto Morelos', 'Puerto Morelos'], ['Cozumel', 'Cozumel']];
+    const rz = this.state.recZone;
+    const rc = this.state.recCatB || 'rest';
+    const recCats = [['rest', 'Restaurantes'], ['club', 'Clubes de playa'], ['bar', 'Bares'], ['antro', 'Antros'], ['evento', 'Eventos']].map(([id, label]) => { const on = id === rc; return { label, on, bg: on ? '#0E7F89' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E7F89', border: on ? '#0E7F89' : '#CFDDE1', pick: () => this.setState({ recCatB: id }) }; });
+    const recChips = zones.map(([id, label]) => { const on = id === rz; return { label, on, bg: on ? '#0E3A4F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E3A4F', border: on ? '#0E3A4F' : '#CFDDE1', pick: () => this.setState({ recZone: id }) }; });
+    const ZIMG = { 'Playa del Carmen': ['img/d42af8a1f1a4.jpg', 'Foto de referencia: mar de Playa del Carmen'], 'Tulum': ['img/1be0623dfa77.jpg', 'Foto de referencia: cenote de la zona de Tulum'], 'Cozumel': ['img/b957315e87c1.jpg', 'Foto de referencia: mar de Cozumel'], 'Cancún': ['img/b077d841d4a0.jpg', 'Foto de referencia: playa de Cancún'], 'Puerto Morelos': ['img/9a42aacb1064.jpg', 'Foto de referencia: playa del Caribe mexicano'] };
+    const CITY_LL = { 'Playa del Carmen': [20.6296, -87.0739], 'Tulum': [20.2114, -87.4654], 'Cancún': [21.1619, -86.8515], 'Puerto Morelos': [20.8468, -86.8755], 'Cozumel': [20.5083, -86.9458] };
+    const nr = this.state.near;
+    const cityOrder = Object.keys(CITY_LL).sort((a, b) => nr ? (Math.hypot(CITY_LL[a][0] - nr[0], CITY_LL[a][1] - nr[1]) - Math.hypot(CITY_LL[b][0] - nr[0], CITY_LL[b][1] - nr[1])) : 0);
+    const gpm = this._gp || {};
+    const allRecs = RECS.map((r) => ({ gp: !r[8] && gpm[r[6]] ? true : false, gpAuthor: (gpm[r[6]] || {}).author || '', gpUri: (gpm[r[6]] || {}).uri || '', cat: r[7], zone: r[0], type: r[1], name: r[2], rating: r[3], reviews: r[4], why: r[5], img: r[8] || (gpm[r[6]] ? gpm[r[6]].src : ZIMG[r[0]][0]), imgNote: r[8] ? r[2] : (gpm[r[6]] ? 'Foto de ' + r[2] : ZIMG[r[0]][1]), imgRatio: r[7] === 'evento' ? '4 / 5' : '16 / 10', showNote: !r[8] && !gpm[r[6]], isEvent: r[7] === 'evento', hasRating: r[7] !== 'evento', waLabel: r[9] || 'Reservar con Benova', map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r[1] === 'Festival Zamna' ? 'Zamna Tulum' : r[2]) + ', ' + r[0]) + (r[6] ? '&query_place_id=' + r[6] : ''), wa: 'https://wa.me/529844083794?text=' + encodeURIComponent((r[7] === 'evento' ? 'Hola, me gustaría reservar para ' : 'Hola, me gustaría reservar en ') + r[2] + ' (' + r[0] + ')') }));
+    const view = this.state.view;
+    const visibleRecs = allRecs;
+    const recHead = view === 'eventos' ? { kicker: 'Eventos', title: 'Eventos en la Riviera Maya', sub: 'Fiestas de Año Nuevo y la temporada de Zamna en Tulum. Reserva tus tickets con nosotros por WhatsApp.' } : { kicker: 'Recomendaciones', title: 'Lo más destacado de cada ciudad', sub: 'Restaurantes, clubes de playa, bares y antros de renombre en Playa del Carmen, Tulum, Cancún, Puerto Morelos y Cozumel, con su calificación de Google, y los eventos de fin de año. Dinos cuál te gusta y te ayudamos con tu reservación.' };
+    const recGroups = view === 'eventos' ? cityOrder.map((z) => ({ city: z, hasCity: true, more: null, hasMore: false, moreLabel: '', items: allRecs.filter((r) => r.cat === 'evento' && r.zone === z) })).filter((g) => g.items.length) : view === 'inicio' ? [{ more: () => this.go('recs'), hasMore: true, moreLabel: 'Ver todas las recomendaciones', city: (nr ? 'Cerca de ti en ' : 'En ') + cityOrder[0], hasCity: true, items: ['rest', 'club', 'bar', 'antro'].flatMap((c) => allRecs.filter((r) => r.cat === c && r.zone === cityOrder[0])).slice(0, 8) }, { more: () => this.go('eventos'), hasMore: true, moreLabel: 'Ver todos los eventos', city: 'Eventos', hasCity: true, items: HOME_EVENTS.map((n) => allRecs.find((r) => r.name === n)).filter(Boolean).sort((a, b) => cityOrder.indexOf(a.zone) - cityOrder.indexOf(b.zone)) }].filter((g) => g.items.length) : zones.slice(1).sort((a, b) => cityOrder.indexOf(a[0]) - cityOrder.indexOf(b[0])).filter((z) => rz === 'todos' || z[0] === rz).map((z) => ({ city: z[1], hasCity: true, more: null, hasMore: false, moreLabel: '', items: allRecs.filter((r) => r.cat === rc && r.zone === z[0]) })).filter((g) => g.items.length);
     const dt = tours.find((t) => t.anchor === this.state.detail);
     let d = { has: false, thumbs: [], packs: [], incl: [], excl: [] };
     if (dt) {
@@ -954,7 +1217,16 @@ class Component extends DCLogic {
     const yachts = YACHTS.map((r, i) => ({ name: r[0], img: r[1], alt: r[2], pax: r[3], wa: r[4], count: r[5].length + ' fotos', openLabel: 'Ver las fotos del ' + r[0], open: () => this.setState({ yacht: i }) }));
     const yr = YACHTS[this.state.yacht];
     const yv = yr ? { has: true, name: yr[0], pax: yr[3], wa: yr[4], photos: yr[5].map((src, j) => ({ src, k4: src.replace('yates/', 'yates/4k/'), alt: yr[0] + ', foto ' + (j + 1) + ' de ' + yr[5].length })), close: () => this.setState({ yacht: -1 }) } : { has: false, photos: [] };
-    return { chips, visibleTours, faqs, recChips, visibleRecs, d, yachts, yv };
+    const v = { inicio: view === 'inicio', toursAny: view === 'tours' || view === 'renta', tours: view === 'tours', toursAll: view === 'tours' && ['parques', 'traslados'].indexOf(this.state.cat) === -1, tourChips: view === 'tours' && ['parques', 'traslados'].indexOf(this.state.cat) === -1, yates: view === 'yates', renta: view === 'renta', recs: view === 'recs', eventos: view === 'eventos', hospedaje: view === 'hospedaje', notEventos: view !== 'eventos', contacto: view === 'contacto', como: view === 'como', contactAny: view === 'contacto' || view === 'como', faqAny: view === 'inicio' || view === 'contacto', recsAny: view === 'recs' || view === 'inicio' || view === 'eventos' };
+    const recGrid = view === 'inicio' ? 'bn-row' : '';
+    const go = { inicio: () => this.go('inicio'), tours: () => this.go('tours', null, 'todos'), parques: () => this.go('tours', null, 'parques'), traslados: () => this.go('tours', null, 'traslados'), yates: () => this.go('yates'), renta: () => this.go('renta'), recs: () => this.go('recs'), eventos: () => this.go('eventos'), hospedaje: () => this.go('hospedaje'), contacto: () => this.go('contacto'), como: () => this.go('como'), faq: () => this.go('inicio', 'preguntas'), tcoz: () => this.go('tours', 'tour-cozumel'), tpara: () => this.go('tours', 'tour-paracaidas'), ttras: () => this.go('tours', null, 'traslados') };
+    const cur = view === 'tours' ? (this.state.cat === 'parques' ? 'parques' : this.state.cat === 'traslados' ? 'traslados' : 'tours') : view;
+    const navItems = [['inicio', 'Inicio'], ['tours', 'Tours'], ['parques', 'Parques'], ['yates', 'Yates'], ['renta', 'Renta de autos'], ['traslados', 'Transportaciones'], ['hospedaje', 'Hospedaje'], ['como', 'Cómo reservar'], ['recs', 'Recomendaciones'], ['contacto', 'Contacto']].map(([id, label]) => { const on = id === cur; return { label, cur: on ? 'page' : false, bg: on ? '#DDF4F5' : 'transparent', fg: '#0E3A4F', go: go[id] }; });
+    const imgOf = (a) => { const t = tours.find((x) => x.anchor === a); return t && t.img ? t.img : ''; };
+    const cats = [['Tours', 'Cozumel, Isla Mujeres, Chichén Itzá', imgOf('tour-cozumel'), go.tours], ['Parques', 'Xcaret, Xel-Há, Xplor y más', imgOf('parque-xcaret'), go.parques], ['Yates', 'Más de 45 yates privados', YACHTS[0][1], go.yates], ['Renta de autos', 'Buggy, Jimny o compacto', imgOf('tour-renta'), go.renta], ['Transportaciones', 'Del aeropuerto a tu hotel', imgOf('tour-traslados'), go.traslados]].map((c) => ({ label: c[0], sub: c[1], img: c[2], noImg: !c[2], go: c[3] }));
+    const pick = (a) => { const t = tours.find((x) => x.anchor === a); return { name: t.name, img: t.img, alt: t.alt, meta: t.meta, badge: t.badge, price: 'Desde ' + t.price + ' ' + (t.priceNote || '').split(';')[0], cta: 'Ver fotos y precios', open: t.openDetail }; };
+    const topPicks = [pick('tour-cozumel'), pick('tour-isla-mujeres'), pick('tour-chichen')];
+    return { chips, visibleTours, faqs, recChips, visibleRecs, recCats, recHead, d, yachts, yv, v, go, navItems, topPicks, recGrid, cats, toursTitle, toursSub, recGroups };
   }
 }
 (function(){
@@ -965,7 +1237,7 @@ class Component extends DCLogic {
  var EN=window.__EN||{};var LANG='es';try{LANG=localStorage.getItem('benova_lang')||'es';}catch(e){}
  var RX=[[/^(\d+) de (\d+)$/,'$1 of $2'],[/^1 foto$/,'1 photo'],[/^Total estimado · 1 seleccionado$/,'Estimated total · 1 selected'],[/^Total estimado · (\d+) seleccionados$/,'Estimated total · $1 selected'],[/^(\d+) fotos$/,'$1 photos'],[/^Ver foto (\d+)$/,'See photo $1'],
   [/^Ver fotos y (\d+) paquetes$/,'See photos and $1 packages'],[/^Hasta (\d+) personas · Cancún$/,'Up to $1 people · Cancún'],
-  [/^Yate (.+) en el mar turquesa de Cancún$/,'$1 yacht on the turquoise sea of Cancún'],[/^(.+), foto (\d+) de (\d+)$/,'$1, photo $2 of $3'],[/^Ver las fotos del (.+)$/,'See the photos of the $1']];
+  [/^Yate (.+) en el mar turquesa de Cancún$/,'$1 yacht on the turquoise sea of Cancún'],[/^(.+), foto (\d+) de (\d+)$/,'$1, photo $2 of $3'],[/^Ver las fotos del (.+)$/,'See the photos of the $1'],[/^Desde (.+) por adulto(.*)$/,'From $1 per adult'],[/^Desde (.+) adulto mexicano en domingo$/,'From $1 Mexican adult on Sunday'],[/^en Google · ([\d,]+) opiniones$/,'on Google · $1 reviews']];
  function tr(t){var k=t.replace(/\s+/g,' ').trim();if(!k)return t;var v=EN[k];
   if(v==null){for(var i=0;i<RX.length;i++){if(RX[i][0].test(k)){v=k.replace(RX[i][0],RX[i][1]);break;}}}
   if(v==null)return t;var lead=t.match(/^\s*/)[0],trail=t.match(/\s*$/)[0];return lead+v+trail;}
